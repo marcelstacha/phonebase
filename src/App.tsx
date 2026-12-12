@@ -15,12 +15,14 @@ import { supabase } from "./supabaseClient";
 import NotFound from "./pages/NotFound";
 import { useAuthStore } from "./store/useAuthStore";
 import { useCartStore } from "./store/useCartStore";
+import { useProductsStore } from "./store/useProductsStore";
 
 function App() {
    const fetchUser = useAuthStore((state) => state.fetchUser);
    const user = useAuthStore((state) => state.user);
 
    const fetchCart = useCartStore((state) => state.fetchCart);
+   const fetchProducts = useProductsStore((state) => state.fetchProducts);
 
    useEffect(() => {
       fetchUser();
@@ -41,6 +43,10 @@ function App() {
    useEffect(() => {
       fetchCart();
    }, [user, fetchCart]);
+
+   useEffect(() => {
+      fetchProducts();
+   }, [fetchProducts]);
 
    return (
       <Router>
