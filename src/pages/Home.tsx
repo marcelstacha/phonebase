@@ -1,5 +1,4 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import BestPhones from "../components/home/BestPhones";
 import Brands from "../components/home/Brands";
@@ -10,11 +9,6 @@ import { useProductsStore } from "../store/useProductsStore";
 
 export default function Home() {
    const phones = useProductsStore((state) => state.phones);
-   const fetchProducts = useProductsStore((state) => state.fetchProducts);
-
-   useEffect(() => {
-      fetchProducts();
-   }, [fetchProducts]);
 
    return (
       <>

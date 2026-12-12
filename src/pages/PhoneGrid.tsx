@@ -21,7 +21,6 @@ export default function PhoneGrid() {
 
    const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
    const phones = useProductsStore((state) => state.phones);
-   const fetchProducts = useProductsStore((state) => state.fetchProducts);
    const error = useProductsStore((state) => state.error);
    const loadingProducts = useProductsStore((state) => state.isLoading);
    const user = useAuthStore((state) => state.user);
@@ -78,10 +77,6 @@ export default function PhoneGrid() {
 
       return { filteredSorted: filtered, sortText, filterText };
    }, [phones, filterBy, sortBy, searchQuery]);
-
-   useEffect(() => {
-      fetchProducts();
-   }, [fetchProducts]);
 
    useEffect(() => {
       fetchFavorites();
