@@ -1,6 +1,6 @@
-# SupabaseShop
+# PhoneBase
 
-**SupabaseShop** ist ein Demo-Onlineshop für Smartphones und Foldables auf Basis von React, TypeScript und Supabase. Gäste können stöbern und einen lokalen Warenkorb anlegen. Angemeldete Nutzer speichern Warenkorb, Favoriten und Bestellungen in einer Postgres-Datenbank.
+**PhoneBase** ist ein Demo-Onlineshop für Smartphones und Foldables auf Basis von React, TypeScript und Supabase. Gäste können stöbern und einen lokalen Warenkorb anlegen. Angemeldete Nutzer speichern Warenkorb, Favoriten und Bestellungen in einer Postgres-Datenbank.
 
 > **Hinweis:** Dies ist ein Portfolio-Projekt. Es werden keine tatsächligen Bestellungen ausgeführt oder Zahlungsdaten verarbeitet.
 
@@ -98,7 +98,7 @@ Das Backend ist eine Supabase-Postgres-Datenbank. Das Frontend greift über `@su
 ## Projektstruktur
 
 ```text
-supabaseshop/
+phonebase/
 ├── public/
 │   ├── assets/                  # Produktbilder
 │   └── _redirects               # SPA-Routing für Netlify
