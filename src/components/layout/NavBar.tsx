@@ -1,20 +1,11 @@
 import { HeartIcon, UserCircleIcon } from "@heroicons/react/24/outline";
-import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import { useAuthStore } from "../../store/useAuthStore";
 import { useCartStore } from "../../store/useCartStore";
 import ShoppingCart from "../ShoppingCart";
 import SearchMobile from "./SearchMobile";
 
 export default function NavBar() {
-   const user = useAuthStore((state) => state.user);
-   //  const logout = useAuthStore((state) => state.logout)
-   const fetchCart = useCartStore((state) => state.fetchCart);
    const filtered = useCartStore((state) => state.filtered);
-
-   useEffect(() => {
-      fetchCart();
-   }, [user, fetchCart]);
 
    return (
       <>

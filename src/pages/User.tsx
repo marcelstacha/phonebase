@@ -2,15 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import Heading from "../components/layout/Heading";
 import OrderList from "../components/OrderList";
 import { useAuthStore } from "../store/useAuthStore";
-import { useCartStore } from "../store/useCartStore";
 import { useOrdersStore } from "../store/useOrdersStore";
-import { syncDBCart } from "../utils/localStorageHelper";
 
 export default function User() {
    const orders = useOrdersStore((state) => state.orders);
    const fetchOrders = useOrdersStore((state) => state.fetchOrders);
-
-   const fetchCart = useCartStore((state) => state.fetchCart);
 
    const login = useAuthStore((state) => state.login);
    const logout = useAuthStore((state) => state.logout);
@@ -20,14 +16,6 @@ export default function User() {
    useEffect(() => {
       fetchOrders();
    }, [fetchOrders, user]);
-
-   useEffect(() => {
-      fetchCart();
-
-      if (user) {
-         syncDBCart(user);
-      }
-   }, [fetchCart, user]);
 
    let orderNumberText = "";
 
