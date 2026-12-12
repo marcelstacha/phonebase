@@ -37,7 +37,7 @@ export default function PhoneDetailTable({ specs }: { specs: PhoneSpecs }) {
                </tr>
                <tr>
                   <td>(Kabellos)</td>
-                  <td>{specs.charging_wireless == 0 || specs.charging_wireless == null ? "❌" : specs.charging_wireless + " W"}</td>
+                  <td>{specs.charging_wireless ? specs.charging_wireless + " W" : "❌"}</td>
                </tr>
                <tr>
                   <td>Fingerabdruck</td>

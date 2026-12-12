@@ -40,14 +40,14 @@ export default function PhoneGrid() {
       }
 
       //filtern
-      if (filterBy == "all") {
+      if (filterBy === "all") {
          //filtered = phones || [];
          filterText = "Alle";
-      } else if (filterBy == "default") {
-         filtered = filtered.filter((phone) => phone.foldable == false);
+      } else if (filterBy === "default") {
+         filtered = filtered.filter((phone) => phone.foldable === false);
          filterText = "Standard";
-      } else if (filterBy == "foldable") {
-         filtered = filtered.filter((phone) => phone.foldable == true);
+      } else if (filterBy === "foldable") {
+         filtered = filtered.filter((phone) => phone.foldable === true);
          filterText = "Faltbar";
       }
 
@@ -60,12 +60,12 @@ export default function PhoneGrid() {
          sortText = "Neueste zuerst";
       } else if (sortBy === "name1") {
          filtered = filtered.slice().sort((a, b) => {
-            return a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name);
+            return a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name, "de", { numeric: true });
          });
          sortText = "Name aufsteigend";
       } else if (sortBy === "name2") {
          filtered = filtered.slice().sort((a, b) => {
-            return b.brand.localeCompare(a.brand) || b.name.localeCompare(a.name);
+            return b.brand.localeCompare(a.brand) || b.name.localeCompare(a.name, "de", { numeric: true });
          });
          sortText = "Name absteigend";
       } else if (sortBy === "price1") {
@@ -104,7 +104,7 @@ export default function PhoneGrid() {
                <span className="my-10 font-bold text-xl">Fehler beim Abrufen der Produkte</span>
                <span>{error}</span>
             </div>
-         ) : loadingProducts && phones.length == 0 ? (
+         ) : loadingProducts && phones.length === 0 ? (
             <span className="my-10 font-bold text-xl">Lade Produkte</span>
          ) : (
             <>

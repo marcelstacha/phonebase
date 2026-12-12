@@ -25,7 +25,7 @@ export default function HeartIcon({ id, isPreview = true }: HeartProps) {
       if (!user || !favorites) {
          return false;
       }
-      return favorites.some((fav) => fav.prod_id === Number(id));
+      return favorites.some((fav) => fav.prod_id === id);
    }, [favorites, id, user]);
 
    //optimisticFav für direkte aenderung ohne fetchFavorites, verhindert flackern

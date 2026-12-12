@@ -65,7 +65,7 @@ export default function PhoneDetail() {
 
    return (
       <>
-         {phone == null && isLoading == false ? (
+         {phone === null && !isLoading ? (
             <div className="flex justify-center items-center m-auto min-h-96 font-bold text-xl sm:text-4xl">Produkt nicht gefunden</div>
          ) : phone ? (
             <>
