@@ -1,7 +1,7 @@
 import { XCircleIcon } from "@heroicons/react/24/outline";
 import { motion } from "motion/react";
-import { ChangeEvent, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import useDebounce from "../../hooks/useDebounce";
 import PhoneProps from "../../interfaces/PhoneProps";
 import { useProductsStore } from "../../store/useProductsStore";
@@ -15,6 +15,9 @@ export default function SearchBar() {
 
    const debouncedQuery = useDebounce(query);
    const isSearching = debouncedQuery.length >= 2;
+
+   const navigate = useNavigate();
+   const inputRef = useRef<HTMLInputElement>(null);
 
    const results = phones.filter(
       (item) => String(item.name).toLowerCase().includes(debouncedQuery) || String(item.brand).toLowerCase().includes(debouncedQuery)
@@ -37,19 +40,32 @@ export default function SearchBar() {
       }, 200);
    }
 
+   function handleSubmit(e: FormEvent<HTMLFormElement>) {
+      e.preventDefault();
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      navigate(`/phonegrid?q=${encodeURIComponent(trimmed)}`);
+      setQuery("");
+      inputRef.current?.blur();
+   }
+
    return (
       <>
          <div className="relative content-center w-full">
-            <div className="">
-               <input
-                  name="search"
-                  placeholder="Suche"
-                  value={query}
-                  onChange={(e) => onChangeHandler(e)}
-                  className="hidden z-50 relative sm:flex w-full sm:margin-auto"
-                  onFocus={handleOpen}
-                  onBlur={handleClose}
-               ></input>
+            <div>
+               <form onSubmit={handleSubmit}>
+                  <input
+                     name="search"
+                     ref={inputRef}
+                     placeholder="Suche"
+                     value={query}
+                     onChange={(e) => onChangeHandler(e)}
+                     className="hidden z-50 relative sm:flex w-full sm:margin-auto"
+                     onFocus={handleOpen}
+                     onBlur={handleClose}
+                  ></input>
+               </form>
                {debouncedQuery.length > 0 && (
                   <XCircleIcon
                      className="top-1 right-1 z-50 absolute w-7 h-7 text-gray-900 hover:text-red-600 transition-all cursor-pointer"

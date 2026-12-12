@@ -10,6 +10,9 @@ import { useAuthStore } from "../store/useAuthStore";
 import { useFavoritesStore } from "../store/useFavoritesStore";
 import { useProductsStore } from "../store/useProductsStore";
 
+import { XCircleIcon } from "@heroicons/react/24/outline";
+import { useSearchParams } from "react-router-dom";
+
 export default function PhoneGrid() {
    const defaultSort = "newest";
 
@@ -23,20 +26,28 @@ export default function PhoneGrid() {
    const loadingProducts = useProductsStore((state) => state.isLoading);
    const user = useAuthStore((state) => state.user);
 
+   const [searchParams, setSearchParams] = useSearchParams();
+   const searchQuery = searchParams.get("q") ?? "";
+
    const { filteredSorted, sortText, filterText } = useMemo(() => {
       let sortText = "";
       let filterText = "";
       let filtered = phones || [];
 
+      const q = searchQuery.toLowerCase();
+      if (q) {
+         filtered = filtered.filter((phone) => phone.brand.toLowerCase().includes(q) || phone.name.toLowerCase().includes(q));
+      }
+
       //filtern
       if (filterBy == "all") {
-         filtered = phones || [];
+         //filtered = phones || [];
          filterText = "Alle";
       } else if (filterBy == "default") {
-         filtered = phones.filter((phone) => phone.foldable == false);
+         filtered = filtered.filter((phone) => phone.foldable == false);
          filterText = "Standard";
       } else if (filterBy == "foldable") {
-         filtered = phones.filter((phone) => phone.foldable == true);
+         filtered = filtered.filter((phone) => phone.foldable == true);
          filterText = "Faltbar";
       }
 
@@ -66,7 +77,7 @@ export default function PhoneGrid() {
       }
 
       return { filteredSorted: filtered, sortText, filterText };
-   }, [phones, filterBy, sortBy]);
+   }, [phones, filterBy, sortBy, searchQuery]);
 
    useEffect(() => {
       fetchProducts();
@@ -97,6 +108,16 @@ export default function PhoneGrid() {
             <span className="my-10 font-bold text-xl">Lade Produkte</span>
          ) : (
             <>
+               {searchQuery && (
+                  <div className="sm:top-24 md:top-[6.55rem] lg:top-24 2xl:top-20 xl:top-[3.75rem] md:absolute flex justify-center items-center gap-1 mb-3 text-sm sm:text-base">
+                     <span>
+                        Suche: <b>„{searchQuery}“</b>
+                     </span>
+                     <button type="button" onClick={() => setSearchParams({})} aria-label="Suche zurücksetzen" className="flex p-0">
+                        <XCircleIcon className="w-6 h-6 text-gray-900 hover:text-red-600 transition" />
+                     </button>
+                  </div>
+               )}
                <div className="flex flex-row justify-between items-center lg:mx-auto mb-1 sm:mb-2 w-full">
                   <div className="flex items-center gap-1 sm:gap-2">
                      <FilterButton filterBy={filterBy} filterHandler={filterHandler} value="all">
@@ -160,6 +181,7 @@ export default function PhoneGrid() {
                <h2 key={filteredSorted.length} className="self-center my-6 text-sm sm:text-base md:text-lg">
                   ( {filterText} ({filteredSorted.length}) | {sortText} )
                </h2>
+               {filteredSorted.length === 0 && <span className="block my-10">Keine Produkte für „{searchQuery}“ gefunden.</span>}
                <hr className="border border-black" />
             </>
          )}
