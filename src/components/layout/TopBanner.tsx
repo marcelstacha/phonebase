@@ -10,8 +10,8 @@ export default function TopBanner() {
                <NavLink to="/" className="z-[100] flex flex-row">
                   <div className="flex flex-row">
                      <img src="/logo.svg" className="mr-1 min-[400px]:mr-2 pl-1 w-5 sm:w-7 min-[400px]:w-6 md:w-8 lg:w-8 2xl:w-10 xl:w-9" />
-                     <span className="flex items-center p-0 h-10 font-semibold min-[360px]:text-[0.85rem] min-[400px]:text-[1rem] md:text-[1.1rem] lg:text-[1.2rem] xl:text-[1.3rem] text-xs 2xl:text-2xl gradient">
-                        SupabaseShop
+                     <span className="flex items-center p-0 lg:pl-1 h-10 font-semibold min-[360px]:text-[0.85rem] min-[400px]:text-[1rem] md:text-[1.1rem] lg:text-[1.2rem] 2xl:text-[1.7rem] xl:text-[1.3rem] text-xs gradient">
+                        PhoneBase
                      </span>
                   </div>
                </NavLink>
