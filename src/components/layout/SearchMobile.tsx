@@ -1,7 +1,7 @@
 import { MagnifyingGlassIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { motion } from "motion/react";
-import { ChangeEvent, useEffect, useRef, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import useDebounce from "../../hooks/useDebounce";
 import PhoneProps from "../../interfaces/PhoneProps";
 import { useProductsStore } from "../../store/useProductsStore";
@@ -19,6 +19,7 @@ export default function SearchMobile() {
    const isSearching = debouncedQuery.length >= 2;
    const filterAttributes = ["name", "brand"];
 
+   const navigate = useNavigate();
    const wrapperRef = useRef<HTMLDivElement>(null);
    const inputRef = useRef<HTMLInputElement>(null);
 
@@ -75,6 +76,15 @@ export default function SearchMobile() {
       setQuery("");
    }
 
+   function handleSubmit(e: FormEvent<HTMLFormElement>) {
+      e.preventDefault();
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      navigate(`/phonegrid?q=${encodeURIComponent(trimmed)}`);
+      setQuery("");
+   }
+
    return (
       <>
          <div ref={wrapperRef} onBlur={handleBlur} className="lg:hidden">
@@ -90,20 +100,21 @@ export default function SearchMobile() {
                      <div onTouchStart={handleClose} className="sm:hidden top-0 left-0 z-20 fixed inset-0 w-screen h-44" />
                   </>
                )}
-
-               <motion.input
-                  ref={inputRef}
-                  autoComplete="off"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: canOpen && !animateHide ? 1 : 0 }}
-                  transition={{ duration: 0.15 }}
-                  className={`sm:hidden left-1/2 z-[60] absolute px-4 w-full border border-gray-900 -translate-x-1/2 transform ${canOpen && !animateHide ? "pointer-events-auto" : "pointer-events-none"}`}
-                  name="search"
-                  placeholder="Suche"
-                  value={query}
-                  onChange={(e) => onChangeHandler(e)}
-                  onFocus={handleOpen}
-               ></motion.input>
+               <form onSubmit={handleSubmit}>
+                  <motion.input
+                     ref={inputRef}
+                     autoComplete="off"
+                     initial={{ opacity: 0 }}
+                     animate={{ opacity: canOpen && !animateHide ? 1 : 0 }}
+                     transition={{ duration: 0.15 }}
+                     className={`sm:hidden left-1/2 z-[60] absolute px-4 w-full border border-gray-900 -translate-x-1/2 transform ${canOpen && !animateHide ? "pointer-events-auto" : "pointer-events-none"}`}
+                     name="search"
+                     placeholder="Suche"
+                     value={query}
+                     onChange={(e) => onChangeHandler(e)}
+                     onFocus={handleOpen}
+                  ></motion.input>
+               </form>
                {canOpen && !animateHide && query.length > 0 && (
                   <XCircleIcon
                      className="sm:hidden block top-1 right-[8px] z-[70] absolute w-7 h-7 text-gray-900 hover:text-red-600 transition-all cursor-pointer"
