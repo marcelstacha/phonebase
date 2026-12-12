@@ -11,7 +11,8 @@ export default function ShuffledGrid() {
 
    const phones = useProductsStore((state) => state.phones);
 
-   const phoneCountStartpage = 16;
+   const phoneCountStartpage = 24;
+   const phoneCountStartpageMobile = 15;
 
    const indices = Array.from({ length: phones.length }, (_, i) => i);
    const placeholderIndices = Array.from({ length: phoneCountStartpage }, (_, i) => i);
@@ -36,8 +37,8 @@ export default function ShuffledGrid() {
 
    return (
       <>
-         <NavLink to={"/phonegrid"}>
-            <div className="z-50 relative justify-items-center gap-1 grid grid-cols-4 sm:grid-cols-8 2xl:grid-cols-8">
+         <NavLink to={"/phonegrid"} className="group block z-50 relative">
+            <div className="relative justify-items-center gap-1 grid grid-cols-5 sm:grid-cols-8 2xl:grid-cols-8">
                {shuffled.length == 0
                   ? placeholderIndices.map((index) => (
                        <motion.div
@@ -54,21 +55,36 @@ export default function ShuffledGrid() {
                           />
                        </motion.div>
                     ))
-                  : shuffled.map((phone) => (
+                  : shuffled.map((phone, index) => (
                        <motion.div
                           key={phone.id}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.5 }}
+                          className={index >= phoneCountStartpageMobile ? "hidden sm:block" : ""}
                        >
                           <img
                              alt={`${phone.brand} ${phone.name}`}
-                             className="sm:m-3 max-w-fit h-14 sm:h-16 md:h-20 lg:h-20 xl:h-32 object-contain"
+                             className="sm:m-3 max-w-fit h-12 sm:h-16 md:h-20 lg:h-20 xl:h-32 object-contain"
                              src={`${phone.img}-${phone.isFront ? 2 : 1}.jpg`}
                           ></img>
                        </motion.div>
                     ))}
+            </div>{" "}
+            <div className="opacity-95">
+               <div className="absolute inset-0 flex justify-center items-center">
+                  {" "}
+                  <span className="p-0 font-bold [-webkit-text-stroke:8px_rgba(0,0,0,1)] md:[-webkit-text-stroke:10px_rgba(0,0,0,1)] lg:[-webkit-text-stroke:16px_rgba(0,0,0,1)] 2xl:text-[4.2rem] text-2xl sm:text-4xl md:text-5xl lg:text-6xl transition duration-300">
+                     Alle Produkte
+                  </span>
+               </div>
+               <div className="absolute inset-0 flex justify-center items-center">
+                  {" "}
+                  <span className="p-0 font-bold text-white 2xl:text-[4.2rem] group-hover:text-accent text-2xl sm:text-4xl md:text-5xl lg:text-6xl transition duration-300">
+                     Alle Produkte
+                  </span>
+               </div>
             </div>
          </NavLink>
       </>
