@@ -15,7 +15,6 @@ import { supabase } from "./supabaseClient";
 import NotFound from "./pages/NotFound";
 import { useAuthStore } from "./store/useAuthStore";
 import { useCartStore } from "./store/useCartStore";
-import { syncDBCart } from "./utils/localStorageHelper";
 
 function App() {
    const fetchUser = useAuthStore((state) => state.fetchUser);
@@ -40,13 +39,7 @@ function App() {
    }, [fetchUser]);
 
    useEffect(() => {
-      if (user) {
-         syncDBCart(user).then(() => {
-            fetchCart();
-         });
-      } else {
-         fetchCart();
-      }
+      fetchCart();
    }, [user, fetchCart]);
 
    return (
