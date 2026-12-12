@@ -14,10 +14,11 @@ export default function ShuffledGrid() {
    const phoneCountStartpage = 24;
    const phoneCountStartpageMobile = 15;
 
-   const indices = Array.from({ length: phones.length }, (_, i) => i);
    const placeholderIndices = Array.from({ length: phoneCountStartpage }, (_, i) => i);
 
    useEffect(() => {
+      const indices = Array.from({ length: phones.length }, (_, i) => i);
+
       const arr: (PhoneProps & {
          isFront: boolean;
       })[] = [];
@@ -33,13 +34,13 @@ export default function ShuffledGrid() {
          }
          setShuffled(arr);
       }
-   }, [indices, phones, shuffled.length]);
+   }, [phones, shuffled.length]);
 
    return (
       <>
          <NavLink to={"/phonegrid"} className="group block z-50 relative">
             <div className="relative justify-items-center gap-1 grid grid-cols-5 sm:grid-cols-8 2xl:grid-cols-8">
-               {shuffled.length == 0
+               {shuffled.length === 0
                   ? placeholderIndices.map((index) => (
                        <motion.div
                           key={index}

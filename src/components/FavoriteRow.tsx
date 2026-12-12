@@ -59,7 +59,7 @@ export default function FavoriteRow({ item }: { item: FavoritesProps }) {
             </td>
             <td className="hidden 2xl:table-cell xl:group-hover:bg-gray-100 p-0 w-16 h-[1px]">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center px-2 w-full h-full">
-                  {item.charging_wireless && item.charging_wireless > 0 ? item.charging_wireless + "W" : "❌"}
+                  {item.charging_wireless ? item.charging_wireless + " W" : "❌"}
                </NavLink>
             </td>
             <td className="xl:group-hover:bg-gray-100 p-0 w-[4.5rem] h-[1px] text-[0.7rem] sm:text-base md:text-lg price">

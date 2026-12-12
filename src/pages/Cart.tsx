@@ -32,7 +32,7 @@ export default function Cart() {
    }, [cart, setFiltered, user]);
 
    function optimisticUpdate(id: number) {
-      setFiltered(filtered.filter((item) => item.prod_id != id));
+      setFiltered(filtered.filter((item) => item.prod_id !== id));
    }
 
    function cartSum() {
@@ -51,7 +51,7 @@ export default function Cart() {
       <>
          <Heading>Warenkorb</Heading>
          <div className="flex flex-col justify-center items-center bg-white p-0 py-4 sm:py-6 md:py-8 border border-gray-900 rounded-lg min-h-20 text-sm lg:text-lg text-nowrap">
-            {isLoading && user && filtered.length == 0 ? (
+            {isLoading && user && filtered.length === 0 ? (
                <Loading />
             ) : filtered.length > 0 ? (
                <>

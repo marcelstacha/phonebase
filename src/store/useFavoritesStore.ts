@@ -50,7 +50,7 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
 
          if (!user) return;
 
-         const isFav = get().favorites.some((fav) => fav.prod_id == id);
+         const isFav = get().favorites.some((fav) => fav.prod_id === id);
 
          if (isFav) {
             const { error } = await supabase.from("favorites").delete().eq("product_id", id).eq("user_id", user.id);

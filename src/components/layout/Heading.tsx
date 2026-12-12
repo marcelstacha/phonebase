@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 export default function Heading({ children }: { children: ReactNode }) {
    const location = useLocation();
 
-   const isGrid = location.pathname == "/phonegrid" ? true : false;
+   const isGrid = location.pathname === "/phonegrid";
 
    return (
       <>

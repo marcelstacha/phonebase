@@ -36,7 +36,7 @@ export default function OrderSingle({ item }: OrderSingleProps) {
                return (
                   <React.Fragment key={order.id}>
                      <div>
-                        {index == 0 && (
+                        {index === 0 && (
                            <>
                               <div className="flex justify-center gap-1 my-1">
                                  <span>
@@ -51,7 +51,7 @@ export default function OrderSingle({ item }: OrderSingleProps) {
                            <>
                               <OrderRow key={order.id} order={order} />
 
-                              {item.length - 1 == index && (
+                              {item.length - 1 === index && (
                                  <>
                                     <div className="flex flex-row justify-end gap-2 mt-2 text-[0.65rem] sm:text-base md:text-lg lg:text-lg">
                                        <span>Versand:</span>
