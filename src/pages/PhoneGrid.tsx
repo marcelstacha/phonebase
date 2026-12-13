@@ -23,7 +23,7 @@ export default function PhoneGrid() {
    const phones = useProductsStore((state) => state.phones);
    const error = useProductsStore((state) => state.error);
    const loadingProducts = useProductsStore((state) => state.isLoading);
-   const user = useAuthStore((state) => state.user);
+   const userID = useAuthStore((state) => state.user?.id);
 
    const [searchParams, setSearchParams] = useSearchParams();
    const searchQuery = searchParams.get("q") ?? "";
@@ -80,7 +80,7 @@ export default function PhoneGrid() {
 
    useEffect(() => {
       fetchFavorites();
-   }, [fetchFavorites, user]);
+   }, [fetchFavorites, userID]);
 
    function sortHandler(e: ChangeEvent<HTMLSelectElement>) {
       setSortBy(e.target.value);
