@@ -79,8 +79,8 @@ export const useCartStore = create<CartState>()(function (set, get) {
             if (user) {
                const { error } = await supabase
                   .from("cart")
-                  .upsert({ user_id: user.id.toString(), prod_id: id }, { onConflict: "user_id, prod_id", ignoreDuplicates: true });
-               if (error && error.code !== "23505") {
+                  .upsert({ user_id: user.id, prod_id: id }, { onConflict: "user_id, prod_id", ignoreDuplicates: true });
+               if (error) {
                   console.error(error.message);
                } else {
                   await get().fetchCart();
