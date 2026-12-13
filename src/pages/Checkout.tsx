@@ -21,6 +21,7 @@ export default function Checkout() {
    const navigate = useNavigate();
 
    const [isSubmitting, setIsSubmitting] = useState(false);
+   const [orderError, setOrderError] = useState("");
 
    const total = cart.reduce((sum, item) => sum + item.price, 0);
    const totalWithShipping = cart.reduce((sum, item) => sum + item.price, SHIPPING_COST);
@@ -39,13 +40,15 @@ export default function Checkout() {
       }
 
       setIsSubmitting(true);
+      setOrderError("");
 
       try {
          await confirmOrder();
          clearCart();
          navigate("/confirmation");
       } catch (err) {
-         console.log(err);
+         console.error(err);
+         setOrderError("Die Bestellung konnte nicht gespeichert werden. Bitte versuche es erneut.");
       } finally {
          setIsSubmitting(false);
       }
@@ -98,6 +101,7 @@ export default function Checkout() {
                         >
                            Kaufen
                         </button>
+                        {orderError && <span className="block mt-2 text-red-600 text-sm text-wrap">{orderError}</span>}
                      </div>
                   </>
                ) : (
