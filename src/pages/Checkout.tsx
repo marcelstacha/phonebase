@@ -23,7 +23,7 @@ export default function Checkout() {
    const [orderError, setOrderError] = useState("");
 
    const total = cart.reduce((sum, item) => sum + item.price, 0);
-   const totalWithShipping = cart.reduce((sum, item) => sum + item.price, SHIPPING_COST);
+   const totalWithShipping = total + SHIPPING_COST;
 
    async function handleConfirm() {
       if (!user) {
