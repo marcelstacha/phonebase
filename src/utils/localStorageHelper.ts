@@ -38,40 +38,19 @@ export function removeFromLocal(id: number) {
    }
 }
 
-export async function checkIsInCart(id: number, user: User) {
-   const { data, error } = await supabase.from("cart_view").select("*").eq("user_id", user.id).eq("prod_id", id);
+export async function syncDBCart(user: User) {
+   const currentArray = getLocalArray();
+   if (currentArray.length === 0) {
+      return;
+   }
+
+   const rows = currentArray.map((id) => ({ user_id: user.id, prod_id: id }));
+
+   const { error } = await supabase.from("cart").upsert(rows, { onConflict: "user_id, prod_id", ignoreDuplicates: true });
 
    if (error) {
-      console.log(error.message);
-   }
-   if (data && data.length > 0) {
-      return true;
+      console.error(error.message);
    } else {
-      return false;
-   }
-}
-
-export async function syncDBCart(user: User) {
-   const local = localStorage.getItem(name);
-   if (local && local.length > 0) {
-      try {
-         const localParse = JSON.parse(local);
-         if (localParse.length > 0 && user) {
-            await Promise.all(
-               localParse.map(async (id: number) => {
-                  const isInCart = await checkIsInCart(id, user);
-                  if (!isInCart) {
-                     await supabase.from("cart").insert({
-                        user_id: user.id.toString(),
-                        prod_id: Number(id),
-                     });
-                  }
-               })
-            );
-            clearLocalIDs();
-         }
-      } catch (error) {
-         console.error(error);
-      }
+      clearLocalIDs();
    }
 }
