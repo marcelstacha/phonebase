@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import CartList from "../components/CartList";
@@ -14,15 +13,9 @@ import { formatPrice } from "../utils/utils";
 export default function Cart() {
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
-   const fetchCart = useCartStore((state) => state.fetchCart);
    const user = useAuthStore((state) => state.user);
-   const userID = useAuthStore((state) => state.user?.id);
 
    const navigate = useNavigate();
-
-   useEffect(() => {
-      fetchCart();
-   }, [fetchCart, userID]);
 
    function cartSum() {
       return cart.reduce((acc, row) => acc + row.price, 0);
