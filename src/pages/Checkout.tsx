@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CheckoutRow from "../components/CheckoutRow";
 import Heading from "../components/layout/Heading";
@@ -14,7 +14,6 @@ export default function Checkout() {
    const user = useAuthStore((state) => state.user);
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
-   const fetchCart = useCartStore((state) => state.fetchCart);
    const clearCart = useCartStore((state) => state.clearCart);
    const confirmOrder = useOrdersStore((state) => state.confirmOrder);
 
@@ -25,10 +24,6 @@ export default function Checkout() {
 
    const total = cart.reduce((sum, item) => sum + item.price, 0);
    const totalWithShipping = cart.reduce((sum, item) => sum + item.price, SHIPPING_COST);
-
-   useEffect(() => {
-      fetchCart();
-   }, [fetchCart]);
 
    async function handleConfirm() {
       if (!user) {
