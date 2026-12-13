@@ -55,7 +55,7 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
          if (isFav) {
             const { error } = await supabase.from("favorites").delete().eq("product_id", id).eq("user_id", user.id);
             if (error) {
-               console.error(error.message + "Fehler beim Umschalten von Favoriten");
+               throw error;
             }
          } else {
             const { error } = await supabase.from("favorites").insert({
@@ -66,6 +66,7 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
                console.error(error.message);
             }
          }
+         await get().fetchFavorites();
       },
 
       async deleteFavorite(id: number) {

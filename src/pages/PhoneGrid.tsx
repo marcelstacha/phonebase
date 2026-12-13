@@ -1,13 +1,11 @@
 import { BookOpenIcon, ChevronDownIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "motion/react";
-import { ChangeEvent, MouseEvent, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, MouseEvent, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
 
 import Phone from "../components/Phone";
 import Heading from "../components/layout/Heading";
 import FilterButton from "../components/ui/FilterButton";
-import { useAuthStore } from "../store/useAuthStore";
-import { useFavoritesStore } from "../store/useFavoritesStore";
 import { useProductsStore } from "../store/useProductsStore";
 
 import { XCircleIcon } from "@heroicons/react/24/outline";
@@ -19,11 +17,9 @@ export default function PhoneGrid() {
    const [sortBy, setSortBy] = useState(defaultSort);
    const [filterBy, setFilterBy] = useState("all");
 
-   const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
    const phones = useProductsStore((state) => state.phones);
    const error = useProductsStore((state) => state.error);
    const loadingProducts = useProductsStore((state) => state.isLoading);
-   const userID = useAuthStore((state) => state.user?.id);
 
    const [searchParams, setSearchParams] = useSearchParams();
    const searchQuery = searchParams.get("q") ?? "";
@@ -77,10 +73,6 @@ export default function PhoneGrid() {
 
       return { filteredSorted: filtered, sortText, filterText };
    }, [phones, filterBy, sortBy, searchQuery]);
-
-   useEffect(() => {
-      fetchFavorites();
-   }, [fetchFavorites, userID]);
 
    function sortHandler(e: ChangeEvent<HTMLSelectElement>) {
       setSortBy(e.target.value);

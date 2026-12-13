@@ -1,6 +1,6 @@
 import { HeartIcon as HIcon } from "@heroicons/react/24/outline";
 import { motion } from "motion/react";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuthStore } from "../../store/useAuthStore";
 import { useFavoritesStore } from "../../store/useFavoritesStore";
 
@@ -21,12 +21,11 @@ export default function HeartIcon({ id, isPreview = true }: HeartProps) {
 
    const isLoadingNew = isLoading || (user && loadedUserId !== user.id);
 
-   const isFav = useMemo(() => {
-      if (!user || !favorites) {
-         return false;
-      }
-      return favorites.some((fav) => fav.prod_id === id);
-   }, [favorites, id, user]);
+   let isFav = false;
+
+   if (user) {
+      isFav = favorites.some((fav) => fav.prod_id === id);
+   }
 
    //optimisticFav für direkte aenderung ohne fetchFavorites, verhindert flackern
    const [optimisticFav, setOptimisticFav] = useState(isFav);
@@ -35,28 +34,26 @@ export default function HeartIcon({ id, isPreview = true }: HeartProps) {
       setOptimisticFav(isFav);
    }, [isFav]);
 
-   function handleHeart(e: React.MouseEvent<HTMLButtonElement>) {
+   async function handleHeart(e: React.MouseEvent<HTMLButtonElement>) {
       e.preventDefault();
       e.stopPropagation();
 
-      if (!user) {
+      if (!user || !canToggle) {
          return;
       }
 
-      if (canToggle) {
-         setCanToggle(false);
+      setCanToggle(false);
 
-         const prevOptimisticFav = optimisticFav;
-         setOptimisticFav((prev) => !prev);
+      const prevOptimisticFav = optimisticFav;
+      setOptimisticFav((prev) => !prev);
 
-         toggleFavorite(id)
-            .catch((err) => {
-               console.error(err);
-               setOptimisticFav(prevOptimisticFav);
-            })
-            .finally(() => {
-               setCanToggle(true);
-            });
+      try {
+         await toggleFavorite(id);
+      } catch (error) {
+         console.error(error);
+         setOptimisticFav(prevOptimisticFav);
+      } finally {
+         setCanToggle(true);
       }
    }
 

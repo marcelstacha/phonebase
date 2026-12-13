@@ -10,7 +10,6 @@ import { clean, formatDate, formatNumber, formatPrice } from "../utils/utils";
 import PhoneDetailTable from "../components/PhoneDetailTable";
 import { useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
-import { useFavoritesStore } from "../store/useFavoritesStore";
 
 export default function PhoneDetail() {
    const [imageToggle, setImageToggle] = useState(false);
@@ -20,17 +19,11 @@ export default function PhoneDetail() {
    const { phone, isLoading } = useCurrentPhone(Number(id));
 
    const user = useAuthStore((state) => state.user);
-   const userID = useAuthStore((state) => state.user?.id);
    const addToCart = useCartStore((state) => state.addToCart);
-   const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
 
    useEffect(() => {
       window.scrollTo(0, 0);
    }, [id]);
-
-   useEffect(() => {
-      fetchFavorites();
-   }, [fetchFavorites, userID]);
 
    function handleBack() {
       if (window.history.state && window.history.state.idx > 0) {

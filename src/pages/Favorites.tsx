@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import FavoriteList from "../components/FavoriteList";
 import Heading from "../components/layout/Heading";
 import QuantityDisplay from "../components/ui/QuantityDisplay";
@@ -10,14 +9,8 @@ import { useFavoritesStore } from "../store/useFavoritesStore";
 
 export default function Favorites() {
    const user = useAuthStore((state) => state.user);
-   const userID = useAuthStore((state) => state.user?.id);
    const favorites = useFavoritesStore((state) => state.favorites);
-   const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
    const isLoading = useFavoritesStore((state) => state.isLoading);
-
-   useEffect(() => {
-      fetchFavorites();
-   }, [fetchFavorites, userID]);
 
    return (
       <>
