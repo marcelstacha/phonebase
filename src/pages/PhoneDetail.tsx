@@ -20,6 +20,7 @@ export default function PhoneDetail() {
    const { phone, isLoading } = useCurrentPhone(Number(id));
 
    const user = useAuthStore((state) => state.user);
+   const userID = useAuthStore((state) => state.user?.id);
    const addToCart = useCartStore((state) => state.addToCart);
    const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
 
@@ -29,7 +30,7 @@ export default function PhoneDetail() {
 
    useEffect(() => {
       fetchFavorites();
-   }, [fetchFavorites, user]);
+   }, [fetchFavorites, userID]);
 
    function handleBack() {
       if (window.history.state && window.history.state.idx > 0) {

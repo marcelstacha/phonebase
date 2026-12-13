@@ -19,7 +19,7 @@ import { useProductsStore } from "./store/useProductsStore";
 
 function App() {
    const fetchUser = useAuthStore((state) => state.fetchUser);
-   const user = useAuthStore((state) => state.user);
+   const userID = useAuthStore((state) => state.user?.id);
 
    const fetchCart = useCartStore((state) => state.fetchCart);
    const fetchProducts = useProductsStore((state) => state.fetchProducts);
@@ -42,7 +42,7 @@ function App() {
 
    useEffect(() => {
       fetchCart();
-   }, [user, fetchCart]);
+   }, [userID, fetchCart]);
 
    useEffect(() => {
       fetchProducts();

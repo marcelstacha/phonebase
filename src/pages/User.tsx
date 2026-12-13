@@ -12,10 +12,11 @@ export default function User() {
    const logout = useAuthStore((state) => state.logout);
    const error = useAuthStore((state) => state.error);
    const user = useAuthStore((state) => state.user);
+   const userID = useAuthStore((state) => state.user?.id);
 
    useEffect(() => {
       fetchOrders();
-   }, [fetchOrders, user]);
+   }, [fetchOrders, userID]);
 
    let orderNumberText = "";
 

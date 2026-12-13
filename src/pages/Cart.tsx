@@ -16,12 +16,13 @@ export default function Cart() {
    const isLoading = useCartStore((state) => state.isLoading);
    const fetchCart = useCartStore((state) => state.fetchCart);
    const user = useAuthStore((state) => state.user);
+   const userID = useAuthStore((state) => state.user?.id);
 
    const navigate = useNavigate();
 
    useEffect(() => {
       fetchCart();
-   }, [fetchCart, user]);
+   }, [fetchCart, userID]);
 
    function cartSum() {
       return cart.reduce((acc, row) => acc + row.price, 0);
