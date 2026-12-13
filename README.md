@@ -2,9 +2,7 @@
 
 **PhoneBase** ist ein Demo-Onlineshop für Smartphones und Foldables auf Basis von React, TypeScript und Supabase. Gäste können stöbern und einen lokalen Warenkorb anlegen. Angemeldete Nutzer speichern Warenkorb, Favoriten und Bestellungen in einer Postgres-Datenbank.
 
-> **Hinweis:** Dies ist ein Portfolio-Projekt. Es werden keine tatsächligen Bestellungen ausgeführt oder Zahlungsdaten verarbeitet.
-
-**🔗 Live-Demo:** https://DEIN-LINK.netlify.app
+> **Hinweis:** Dies ist ein Portfolio-Projekt. Es werden keine tatsächlichen Bestellungen ausgeführt oder Zahlungsdaten verarbeitet.
 
 ![Screenshot der Produktübersicht](docs/screenshot.png)
 
@@ -14,17 +12,18 @@
 
 ### 1. Startseite (`/`)
 
-- **Zufälliges Produktraster:** Zeigt 16 zufällig ausgewählte Geräte, jeweils zufällig mit Vorder- oder Rückseite.
+- **Zufälliges Produktraster:** Zeigt 24 (unter 640px 15) zufällig ausgewählte Geräte, jeweils zufällig mit Vorder- oder Rückseite.
 - **Automatische Empfehlungen:** Ermittelt aus den Produktdaten die Spitzenreiter in sechs Kategorien: größter Akku, schnellstes Laden, größtes und kleinstes Display, geringstes Gewicht und dünnstes Gehäuse. Bei Gleichstand wird zufällig eines der Geräte gewählt.
+- **Hersteller:** Eine Kachel pro Marke führt zur Produktübersicht mit allen Geräten dieser Marke.
 
-### 2. Produktübersicht (`/products`)
+### 2. Produktübersicht (`/phonegrid`)
 
 - **Filter:** Alle, Standard oder Faltbar.
 - **Sortierung:** Nach Name, Vorstellungsdatum oder Preis, jeweils auf- und absteigend.
 - **Animiertes Layout:** Produktkarten ordnen sich beim Filtern und Sortieren animiert neu an (`motion/react`).
 - **Bildwechsel bei Hover:** Zeigt beim Überfahren die zweite Produktansicht.
 
-### 3. Produktdetail (`/products/:id`)
+### 3. Produktdetail (`/phonedetail/:id`)
 
 - **Technische Daten:** Display, SoC, Akku, Ladeleistung (kabelgebunden und kabellos), Fingerabdrucksensor, Gewicht, Maße und Vorstellungsdatum.
 - **Generierte Produktbeschreibung:** Ein Beschreibungstext wird automatisch aus den Produktdaten erzeugt.
@@ -33,6 +32,7 @@
 ### 4. Suche
 
 - **Live-Suche** nach Marke und Modell mit Debouncing (400 ms).
+- **Ergebnisseite:** Enter öffnet die Produktübersicht mit dem Suchbegriff (`/phonegrid?q=…`).
 - **Eigene Mobile-Variante** mit Overlay für kleine Bildschirme.
 
 ### 5. Warenkorb (`/cart`)
@@ -84,13 +84,13 @@ Das Backend ist eine Supabase-Postgres-Datenbank. Das Frontend greift über `@su
 
 ## Tech-Stack
 
-- **Framework:** React 18 & TypeScript
-- **Build-Tool:** Vite 6
-- **Routing:** React Router 7
-- **State-Management:** Zustand 5
+- **Framework:** React & TypeScript
+- **Build-Tool:** Vite
+- **Routing:** React Router
+- **State-Management:** Zustand
 - **Backend & Auth:** Supabase (`@supabase/supabase-js`)
-- **Styling:** Tailwind CSS 4
-- **Icons & Animationen:** Heroicons (`@heroicons/react`), Motion (`motion/react`)
+- **Styling:** Tailwind CSS
+- **Icons & Animationen:** Heroicons, Lucide, Motion (`motion/react`)
 - **Deployment:** Netlify
 
 ---
@@ -140,7 +140,7 @@ phonebase/
 npm install
 ```
 
-2. **Umgebungsvariablen anlegen:** `.env.example` zu `.env` kopieren und die Werte aus dem Supabase-Dashboard eintragen:
+2. **Umgebungsvariablen anlegen:** Eine Datei `.env` erstellen und die Werte aus dem Supabase-Dashboard eintragen:
 
 ```env
 VITE_SUPABASE_URL=https://xxxx.supabase.co
