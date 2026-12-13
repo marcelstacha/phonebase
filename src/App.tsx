@@ -15,6 +15,7 @@ import { supabase } from "./supabaseClient";
 import NotFound from "./pages/NotFound";
 import { useAuthStore } from "./store/useAuthStore";
 import { useCartStore } from "./store/useCartStore";
+import { useFavoritesStore } from "./store/useFavoritesStore";
 import { useProductsStore } from "./store/useProductsStore";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
    const userID = useAuthStore((state) => state.user?.id);
 
    const fetchCart = useCartStore((state) => state.fetchCart);
+   const fetchFavorites = useFavoritesStore((state) => state.fetchFavorites);
    const fetchProducts = useProductsStore((state) => state.fetchProducts);
 
    useEffect(() => {
@@ -42,7 +44,8 @@ function App() {
 
    useEffect(() => {
       fetchCart();
-   }, [userID, fetchCart]);
+      fetchFavorites();
+   }, [userID, fetchCart, fetchFavorites]);
 
    useEffect(() => {
       fetchProducts();
