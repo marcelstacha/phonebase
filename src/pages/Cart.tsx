@@ -15,8 +15,6 @@ export default function Cart() {
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
    const fetchCart = useCartStore((state) => state.fetchCart);
-   const filtered = useCartStore((state) => state.filtered);
-   const setFiltered = useCartStore((state) => state.setFiltered);
    const user = useAuthStore((state) => state.user);
 
    const navigate = useNavigate();
@@ -25,18 +23,8 @@ export default function Cart() {
       fetchCart();
    }, [fetchCart, user]);
 
-   useEffect(() => {
-      if (user) {
-         setFiltered(cart);
-      }
-   }, [cart, setFiltered, user]);
-
-   function optimisticUpdate(id: number) {
-      setFiltered(filtered.filter((item) => item.prod_id !== id));
-   }
-
    function cartSum() {
-      return filtered.reduce((acc, row) => acc + row.price, 0);
+      return cart.reduce((acc, row) => acc + row.price, 0);
    }
 
    function handleClick() {
@@ -51,12 +39,12 @@ export default function Cart() {
       <>
          <Heading>Warenkorb</Heading>
          <div className="flex flex-col justify-center items-center bg-white p-0 py-4 sm:py-6 md:py-8 border border-gray-900 rounded-lg min-h-20 text-sm lg:text-lg text-nowrap">
-            {isLoading && user && filtered.length === 0 ? (
+            {isLoading && user && cart.length === 0 ? (
                <Loading />
-            ) : filtered.length > 0 ? (
+            ) : cart.length > 0 ? (
                <>
-                  <QuantityDisplay isCart={true} filtered={filtered} user={user} />
-                  <CartList filtered={filtered} optimisticUpdate={optimisticUpdate} />
+                  <QuantityDisplay isCart={true} filtered={cart} user={user} />
+                  <CartList cart={cart} />
 
                   <div className="flex flex-row justify-center gap-2 mt-4 md:mt-6 w-full text-base sm:text-base md:text-xl">
                      <span>Zwischensumme:</span>
