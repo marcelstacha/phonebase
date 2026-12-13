@@ -1,8 +1,8 @@
-import { User, AuthError } from "@supabase/supabase-js";
+import { AuthError, User } from "@supabase/supabase-js";
+import { FormEvent } from "react";
 import { create } from "zustand";
 import { supabase } from "../supabaseClient";
 import { clearLocalIDs } from "../utils/localStorageHelper";
-import { FormEvent } from "react";
 import { useCartStore } from "./useCartStore";
 import { useFavoritesStore } from "./useFavoritesStore";
 import { useOrdersStore } from "./useOrdersStore";
@@ -13,13 +13,12 @@ type AuthState = {
    isSyncingCart: boolean;
 
    setIsSyncingCart: (isSyncingCart: boolean) => void;
-   fetchUser: () => Promise<void>
+   fetchUser: () => Promise<void>;
    login: (e: FormEvent) => Promise<void>;
    logout: () => Promise<void>;
 };
 
 export const useAuthStore = create<AuthState>()(function (set) {
-
    return {
       user: null,
       error: undefined,
@@ -28,8 +27,10 @@ export const useAuthStore = create<AuthState>()(function (set) {
       setIsSyncingCart: (isSyncingCart) => set({ isSyncingCart: isSyncingCart }),
 
       async fetchUser() {
-         const { data: { session } } = await supabase.auth.getSession();
-         set({ user: session?.user || null })
+         const {
+            data: { session },
+         } = await supabase.auth.getSession();
+         set({ user: session?.user || null });
       },
 
       async login(e) {
@@ -60,10 +61,9 @@ export const useAuthStore = create<AuthState>()(function (set) {
          await supabase.auth.signOut();
          set({ user: null });
          clearLocalIDs();
-         useCartStore.setState({ cart: [], filtered: [] })
+         useCartStore.setState({ cart: [] });
          useFavoritesStore.setState({ favorites: [], isLoading: true, loadedUserId: null });
          useOrdersStore.setState({ orders: [] });
-      }
-
-   }
-})
+      },
+   };
+});

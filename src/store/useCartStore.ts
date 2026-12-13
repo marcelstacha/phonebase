@@ -6,12 +6,9 @@ import { useAuthStore } from "./useAuthStore";
 
 interface CartState {
    cart: CartProps[];
-   filtered: CartProps[];
    isLoading: boolean;
    error: string;
 
-   setFiltered: (filtered: CartProps[]) => void;
-   setCart: (cart: CartProps[]) => void;
    addToCart: (id: number) => Promise<void>;
    removeFromCart: (id: number) => Promise<void>;
    fetchCart: () => Promise<void>;
@@ -22,29 +19,24 @@ interface CartState {
 export const useCartStore = create<CartState>()(function (set, get) {
    return {
       cart: [] as CartProps[],
-      filtered: [] as CartProps[],
       isLoading: false,
       error: "",
-
-      setFiltered: (filtered) => set({ filtered }),
-      setCart: (cart) => set({ cart }),
 
       async fetchCart() {
          const user = useAuthStore.getState().user;
          const local = getLocalArray();
 
-         set({ isLoading: true });
-         set({ error: "" });
+         set({ isLoading: true, error: "" });
 
          if (!user) {
             if (local.length === 0) {
-               set({ cart: [], filtered: [], isLoading: false });
+               set({ cart: [], isLoading: false });
                return;
             } else {
                const { data, error } = await supabase.from("product").select("*").in("id", local);
                if (data) {
                   const guestCart = data.map((item) => ({ ...item, prod_id: item.id }) as CartProps);
-                  set({ filtered: guestCart, cart: guestCart });
+                  set({ cart: guestCart });
                }
                if (error) {
                   set({ error: error.message });
@@ -65,7 +57,7 @@ export const useCartStore = create<CartState>()(function (set, get) {
                .order("brand", { ascending: true })
                .order("name", { ascending: true });
             if (data) {
-               set({ cart: data, filtered: data });
+               set({ cart: data });
             }
             if (error) {
                set({ error: error.message });
@@ -76,12 +68,8 @@ export const useCartStore = create<CartState>()(function (set, get) {
 
       async addToCart(id: number) {
          const user = useAuthStore.getState().user;
-         const cart = get().cart;
-         const isInCart = cart.some((item) => item.prod_id === id);
-         const filtered = get().filtered;
-         const isInFiltered = filtered.some((item) => item.prod_id === id);
 
-         if (isInCart || isInFiltered) {
+         if (get().isItemInCart(id)) {
             return;
          }
 
@@ -115,13 +103,12 @@ export const useCartStore = create<CartState>()(function (set, get) {
             return;
          }
 
+         const newCart = get().cart.filter((item) => item.prod_id !== id);
+         set({ cart: newCart });
+
          if (!user) {
             removeFromLocal(id);
-            const newFiltered = get().filtered.filter((item) => item.prod_id !== id);
-            set({ cart: newFiltered, filtered: newFiltered });
          } else {
-            const newCart = get().filtered.filter((item) => item.prod_id !== id);
-            set({ cart: newCart, filtered: newCart });
             const { error } = await supabase.from("cart").delete().eq("prod_id", id).eq("user_id", user.id);
             if (error) {
                console.error(error.message);
@@ -132,7 +119,7 @@ export const useCartStore = create<CartState>()(function (set, get) {
 
       async clearCart() {
          const user = useAuthStore.getState().user;
-         set({ cart: [], filtered: [] });
+         set({ cart: [] });
 
          if (user) {
             const { error } = await supabase.from("cart").delete().eq("user_id", user.id);
@@ -144,7 +131,7 @@ export const useCartStore = create<CartState>()(function (set, get) {
       },
 
       isItemInCart(id: number) {
-         return get().filtered.some((item) => item.prod_id === id);
+         return get().cart.some((item) => item.prod_id === id);
       },
    };
 });

@@ -5,7 +5,7 @@ import ShoppingCart from "../ShoppingCart";
 import SearchMobile from "./SearchMobile";
 
 export default function NavBar() {
-   const filtered = useCartStore((state) => state.filtered);
+   const cart = useCartStore((state) => state.cart);
 
    return (
       <>
@@ -22,7 +22,7 @@ export default function NavBar() {
                </span>
             </NavLink>
             <NavLink title="Einkaufswagen" className="group relative" to={"/cart"}>
-               <ShoppingCart length={filtered.length} />
+               <ShoppingCart length={cart.length} />
             </NavLink>
          </div>
       </>

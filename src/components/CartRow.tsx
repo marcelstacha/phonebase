@@ -3,23 +3,10 @@ import CartProps from "../interfaces/CartProps";
 import { clean } from "../utils/utils";
 import DeleteIcon from "./ui/DeleteIcon";
 
-import { useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
-import { removeFromLocal } from "../utils/localStorageHelper";
 
-export default function CartRow({ item, update }: { item: CartProps; update: (id: number) => void }) {
-   const user = useAuthStore((state) => state.user);
+export default function CartRow({ item }: { item: CartProps }) {
    const removeFromCart = useCartStore((state) => state.removeFromCart);
-
-   function handleDelete(id: number) {
-      if (user) {
-         removeFromCart(id);
-         update(id);
-      } else {
-         removeFromLocal(id);
-         update(id);
-      }
-   }
 
    const id = item.prod_id;
 
@@ -50,7 +37,7 @@ export default function CartRow({ item, update }: { item: CartProps; update: (id
             </td>
             <td
                className="group/delete xl:group-hover:bg-gray-100 pr-0 pl-0 h-[1px] size-10 sm:size-16 md:size-20 xl:size-20"
-               onClick={() => handleDelete(id)}
+               onClick={() => removeFromCart(id)}
             >
                <div className="flex justify-center items-center w-full h-full">
                   <DeleteIcon style={"md:w-7 md:h-7 w-4 h-4 sm:w-6 sm:h-6 p-0 lg:w-10 lg:h-10"} item={item} />

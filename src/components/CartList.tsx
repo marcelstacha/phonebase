@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import CartProps from "../interfaces/CartProps";
 import CartRow from "./CartRow";
 
-export default function CartList({ filtered, optimisticUpdate }: { filtered: CartProps[]; optimisticUpdate: (id: number) => void }) {
+export default function CartList({ cart }: { cart: CartProps[] }) {
    return (
       <>
          <AnimatePresence>
@@ -18,13 +18,13 @@ export default function CartList({ filtered, optimisticUpdate }: { filtered: Car
                   </thead>
 
                   <motion.tbody initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
-                     {filtered
+                     {cart
                         .slice()
                         .sort((a, b) =>
                            a.brand === b.brand ? a.name.localeCompare(b.name, "de", { numeric: true }) : a.brand.localeCompare(b.brand)
                         )
                         .map((item: CartProps) => (
-                           <CartRow key={item.prod_id} item={item} update={optimisticUpdate} />
+                           <CartRow key={item.prod_id} item={item} />
                         ))}
                   </motion.tbody>
                </table>
