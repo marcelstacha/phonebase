@@ -27,7 +27,7 @@ export default function Brands() {
                   <div
                      key={brand}
                      onClick={() => handleClick(brand)}
-                     className="bg-accent md:bg-white md:hover:bg-accent py-4 border border-gray-600 rounded-xl text-[1.05rem] leading-4 transition duration-100 cursor-pointer"
+                     className="bg-accent md:bg-white md:hover:bg-accent py-4 lg:py-6 border border-gray-600 rounded-xl text-[1.05rem] leading-4 transition duration-100 cursor-pointer"
                   >
                      {brand}
                   </div>

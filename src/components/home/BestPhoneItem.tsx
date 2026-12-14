@@ -23,9 +23,10 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
    let val: number;
    let unit: string;
    let icon: ReactNode;
+   let front: boolean;
 
    const iconClass =
-      "w-4 lg:w-10 h-4 lg:h-10 text-white group-hover:text-accent [filter:drop-shadow(0_0px_3px_rgba(0,0,0,0.5))_drop-shadow(0_0px_5px_rgba(0,0,0,0.5))_drop-shadow(0_0px_26px_rgba(0,0,0,0.33))_drop-shadow(0_0px_36px_rgba(0,0,0,0.33))]";
+      "w-4 sm:w-5 sm:h-5 xl:w-7 lg:w-6 h-4 lg:h-6 xl:h-7 text-white group-hover:text-accent [filter:drop-shadow(0_0px_3px_rgba(0,0,0,0.5))_drop-shadow(0_0px_5px_rgba(0,0,0,0.5))_drop-shadow(0_0px_26px_rgba(0,0,0,0.33))_drop-shadow(0_0px_36px_rgba(0,0,0,0.33))]";
 
    switch (category) {
       case "battery":
@@ -33,6 +34,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].battery;
          unit = "mAh";
          icon = <BatteryFull className={iconClass} />;
+         front = false;
          break;
 
       case "lightest":
@@ -40,6 +42,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].weight;
          unit = "g";
          icon = <Feather className={iconClass} />;
+         front = false;
          break;
 
       case "biggest":
@@ -47,6 +50,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].screen;
          unit = '"';
          icon = <Maximize2 className={iconClass} />;
+         front = true;
          break;
 
       case "smallest":
@@ -54,6 +58,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].screen;
          unit = '"';
          icon = <Minimize2 className={iconClass} />;
+         front = true;
          break;
 
       case "thinnest":
@@ -61,6 +66,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].dimensions.depth;
          unit = "mm";
          icon = <FoldHorizontal className={iconClass} />;
+         front = false;
          break;
 
       case "fastest":
@@ -68,6 +74,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          val = item[bestPhoneId].charging;
          unit = "W";
          icon = <Zap className={iconClass} />;
+         front = false;
          break;
    }
 
@@ -89,7 +96,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                <div className="hidden sm:block relative m-auto my-2 lg:my-4 xl:my-5 w-fit">
                   <img
                      alt={`${item[bestPhoneId].brand} ${item[bestPhoneId].name}`}
-                     src={`${item[bestPhoneId].img}-1.jpg`}
+                     src={`${item[bestPhoneId].img}-${front ? "2" : "1"}.jpg`}
                      className="max-h-20 lg:max-h-40 xl:max-h-52 object-contain"
                   />
                   <span className="top-1/2 right-1/2 absolute flex justify-center items-center p-2 -translate-y-1/2 translate-x-1/2">
