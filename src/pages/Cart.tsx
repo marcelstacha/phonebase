@@ -37,7 +37,7 @@ export default function Cart() {
                <Loading />
             ) : cart.length > 0 ? (
                <>
-                  <QuantityDisplay isCart={true} filtered={cart} user={user} />
+                  <QuantityDisplay isCart={true} items={cart} user={user} />
                   <CartList cart={cart} />
 
                   <div className="flex flex-row justify-center gap-2 mt-4 md:mt-6 w-full text-base sm:text-base md:text-xl">

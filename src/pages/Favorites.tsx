@@ -21,8 +21,8 @@ export default function Favorites() {
                <Loading />
             ) : user && favorites.length > 0 ? (
                <>
-                  <QuantityDisplay isCart={false} filtered={favorites} user={user} />
-                  <FavoriteList filtered={favorites} />
+                  <QuantityDisplay isCart={false} items={favorites} user={user} />
+                  <FavoriteList items={favorites} />
                </>
             ) : user ? (
                <RedirectButton clickPath={"phonegrid"} text={["Keine gespeicherten Favoriten.", "Favoriten finden"]} />

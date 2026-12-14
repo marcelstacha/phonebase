@@ -77,10 +77,10 @@ export default function PhoneDetail() {
                   className="m-auto max-[400px]:pt-[1.2rem] h-[13rem] sm:h-[20rem] md:h-[25rem] object-contain aspect-square"
                ></img>
             </div>
-            <div className="flex flex-col md:gap-2 py-2 md:py-4 lg:py-6 sm:pt-4">
+            <h1 className="flex flex-col md:gap-2 py-2 md:py-4 lg:py-6 sm:pt-4">
                <div className="font-bold text-3xl sm:text-4xl md:text-5xl">{phone.brand}</div>
                <div className="text-lg sm:text-2xl md:text-3xl">{phone.name}</div>
-            </div>
+            </h1>
             <div className="mx-6 sm:mx-8 md:mx-20 lg:mx-28 2xl:mx-60 sm:pt-2 pb-6 sm:pb-8">
                <div>
                   <hr className="bg-gradient-to-r from-transparent via-gray-600 to-transparent m-auto h-[2px]" />
@@ -95,7 +95,7 @@ export default function PhoneDetail() {
                   </div>
                )}
                <div className="group top-4 left-14 absolute" onClick={handleBack}>
-                  <ArrowUturnLeftIcon className="sm:top-2 md:top-2 lg:top-3 right-4 sm:right-1 md:right-0 lg:-right-2 absolute w-6 sm:w-7 md:w-8 lg:w-9 h-6 sm:h-7 md:h-8 lg:h-9 text-gray-900 group-hover:text-gray-600 transition cursor-pointer" />
+                  <ArrowUturnLeftIcon className="sm:top-2 md:top-2 lg:top-3 right-4 sm:right-1 md:right-0 lg:-right-2 absolute w-6 sm:w-7 md:w-8 lg:w-9 h-6 sm:h-7 md:h-8 lg:h-9 text-gray-900 group-hover:text-gray-600 cursor-pointer" />
                </div>
                <p className="p-0 text-[0.82rem] 2xl:text-[1.35rem] sm:text-base xl:text-xl text-justify 2xl:leading-7">
                   Das{" "}

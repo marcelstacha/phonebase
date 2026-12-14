@@ -108,12 +108,12 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                </div>
                <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
                <span className="flex flex-col justify-center p-0 h-12 sm:h-auto">
-                  <h1 className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
+                  <div className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
                      {phone.brand}
-                  </h1>
-                  <h1 className="px-1 font-medium text-[0.75rem] min-[500px]:text-base sm:text-lg md:text-xl lg:text-2xl truncate transition-all">
+                  </div>
+                  <div className="px-1 font-medium text-[0.75rem] min-[500px]:text-base sm:text-lg md:text-xl lg:text-2xl truncate transition-all">
                      {phone.name}
-                  </h1>
+                  </div>
                </span>
             </button>
          </NavLink>
