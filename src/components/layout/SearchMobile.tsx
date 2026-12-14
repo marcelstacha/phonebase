@@ -17,7 +17,6 @@ export default function SearchMobile() {
    const debouncedQuery = useDebounce(query);
    const location = useLocation();
    const isSearching = debouncedQuery.length >= 2;
-   const filterAttributes = ["name", "brand"];
 
    const navigate = useNavigate();
    const wrapperRef = useRef<HTMLDivElement>(null);
@@ -27,9 +26,7 @@ export default function SearchMobile() {
    useEffect(() => {
       if (isSearching) {
          setResults(
-            phones.filter((item) =>
-               filterAttributes.some((attribute) => (item[attribute as keyof PhoneProps] as string).toLowerCase().includes(debouncedQuery))
-            )
+            phones.filter((item) => item.name.toLowerCase().includes(debouncedQuery) || item.brand.toLowerCase().includes(debouncedQuery))
          );
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
