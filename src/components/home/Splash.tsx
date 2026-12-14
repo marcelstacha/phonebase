@@ -16,7 +16,7 @@ export default function Splash() {
                Online-Shop für <br />
                Smartphones & Foldables
             </p>
-            <p className="p-0 text-[0.65rem] text-gray-600 sm:text-xs md:text-sm 2xl:text-xl leading-4">von Asus bis Xiaomi</p>
+            <p className="p-0 text-[0.65rem] text-gray-900 sm:text-xs md:text-sm 2xl:text-xl leading-4">von Asus bis Xiaomi</p>
          </div>
 
          {/*
