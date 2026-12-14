@@ -24,15 +24,18 @@ export const useOrdersStore = create<OrdersState>()(function (set, get) {
                console.error(`Fehler beim Abrufen der Bestellungen`, error);
             }
             if (data) {
-               const groupedOrders = Object.values(
-                  data.reduce<Record<string, OrdersProps[]>>((acc, order: OrdersProps) => {
-                     if (!acc[order.order_id]) {
-                        acc[order.order_id] = [];
-                     }
-                     acc[order.order_id].push(order);
-                     return acc;
-                  }, {})
-               );
+               const groups: Record<number, OrdersProps[]> = {};
+
+               for (const order of data) {
+                  if (!groups[order.order_id]) {
+                     groups[order.order_id] = [];
+                  }
+                  groups[order.order_id].push(order);
+               }
+
+               const groupedOrders = Object.values(groups);
+
+               groupedOrders.sort((a, b) => b[0].order_id - a[0].order_id);
 
                set({ orders: groupedOrders });
             }
