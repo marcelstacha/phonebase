@@ -74,9 +74,9 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
 
          if (!user) return;
 
-         set((state) => ({
-            favorites: state.favorites ? state.favorites.filter((item) => item.prod_id !== id) : [],
-         }));
+         set({
+            favorites: get().favorites.filter((item) => item.prod_id !== id),
+         });
 
          const { error } = await supabase.from("favorites").delete().eq("product_id", id).eq("user_id", user.id);
          if (error) {

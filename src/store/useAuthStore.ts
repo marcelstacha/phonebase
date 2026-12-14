@@ -10,9 +10,6 @@ import { useOrdersStore } from "./useOrdersStore";
 type AuthState = {
    user: User | null;
    error: AuthError | undefined;
-   isSyncingCart: boolean;
-
-   setIsSyncingCart: (isSyncingCart: boolean) => void;
    fetchUser: () => Promise<void>;
    login: (e: FormEvent) => Promise<void>;
    logout: () => Promise<void>;
@@ -22,9 +19,6 @@ export const useAuthStore = create<AuthState>()(function (set) {
    return {
       user: null,
       error: undefined,
-      isSyncingCart: false,
-
-      setIsSyncingCart: (isSyncingCart) => set({ isSyncingCart: isSyncingCart }),
 
       async fetchUser() {
          const {

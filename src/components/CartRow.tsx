@@ -12,7 +12,7 @@ export default function CartRow({ item }: { item: CartProps }) {
 
    return (
       <>
-         <tr key={id} className="group text-xs lg:text-base xl:hover:cursor-pointer !">
+         <tr className="group text-xs lg:text-base xl:hover:cursor-pointer !">
             <td className="xl:group-hover:bg-gray-100 pr-0 pl-0 xl:w-20 xl:h-28 size-10 sm:size-16 md:size-20">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center w-full h-full">
                   <img

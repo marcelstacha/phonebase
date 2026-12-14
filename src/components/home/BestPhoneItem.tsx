@@ -1,9 +1,7 @@
+import { BatteryFull, Feather, FoldHorizontal, Maximize2, Minimize2, Zap } from "lucide-react";
 import { ReactNode, useMemo } from "react";
 import { NavLink } from "react-router-dom";
 import PhoneProps from "../../interfaces/PhoneProps";
-
-//import { LuFoldHorizontal } from "react-icons/lu";
-import { BatteryFull, Feather, FoldHorizontal, Maximize2, Minimize2, Zap } from "lucide-react";
 
 interface BestPhoneItemProps {
    item: PhoneProps[] | null | undefined;
@@ -107,7 +105,6 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                      {item[bestPhoneId].name}
                   </h1>
                </span>
-               {/*<div className="bottom-0 left-0 absolute bg-accent w-full h-[3px] group-hover:h-[6px] transition-[height] duration-100 ease-out"></div>*/}
             </button>
          </NavLink>
       </>

@@ -74,7 +74,6 @@ export default function Checkout() {
                               ))}
                            </motion.tbody>
                         </table>
-                        {/*<hr className="my-2" />*/}
                         <div className="flex flex-col gap-2 mt-3 mb-4 md:ml-auto">
                            <div className="flex justify-between gap-1 px-4 pr-5 text-sm sm:text-base lg:text-lg">
                               <span className="p-0">Summe:</span>

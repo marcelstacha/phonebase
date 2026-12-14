@@ -91,7 +91,7 @@ export default function PhoneDetail() {
                </div>
                {user && (
                   <div className="group top-4 right-4 absolute">
-                     <HeartIcon isPreview={false} id={Number(id)} />
+                     <HeartIcon isPreview={false} id={phone.id} />
                   </div>
                )}
                <div className="group top-4 left-14 absolute" onClick={handleBack}>
