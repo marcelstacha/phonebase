@@ -73,9 +73,9 @@ export default function HeartIcon({ id, isPreview = true }: HeartProps) {
                      className={`h-6 w-6 -top-1 right-1 sm:top-0 sm:right-2 absolute p-0 active:scale-100 cursor-pointer ${style}`}
                   >
                      <HIcon
-                        className={`w-full h-full transition md:hover:fill-red-300 fill-white
+                        className={`w-full h-full transition hover:fill-red-300 fill-white
                            ${isLoadingNew ? "stroke-gray-600" : "stroke-gray-900"}
-                           ${optimisticFav ? "!fill-red-500 md:hover:!fill-red-800" : ""}
+                           ${optimisticFav ? "!fill-red-500 hover:!fill-red-800" : ""}
                         `}
                      />
                   </button>

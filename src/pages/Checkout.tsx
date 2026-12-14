@@ -85,14 +85,11 @@ export default function Checkout() {
                            </div>
                            <div className="flex justify-between gap-1 bg-gray-900 px-4 py-1 rounded-lg text-white text-sm sm:text-base lg:text-lg">
                               <span>Gesamt:</span>
-                              <span className="font-semibold text-accent underlineprice price">{formatPrice(totalWithShipping)}</span>
+                              <span className="font-semibold text-accent underline price">{formatPrice(totalWithShipping)}</span>
                            </div>
                         </div>
 
-                        <button
-                           className="hover:bg-[rgb(57,255,20)] m-auto rounded-md w-full text-xs sm:text-lg cursor-pointer big-button"
-                           onClick={handleConfirm}
-                        >
+                        <button className="m-auto rounded-md w-full text-xs sm:text-lg cursor-pointer big-button" onClick={handleConfirm}>
                            Kaufen
                         </button>
                         {orderError && <span className="block mt-2 text-red-600 text-sm text-wrap">{orderError}</span>}

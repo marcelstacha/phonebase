@@ -45,7 +45,7 @@ export default function Cart() {
                      <span className="font-bold underline price">{formatPrice(cartSum())}</span>
                   </div>
 
-                  <button onClick={handleClick} className="hover:bg-accent mt-3 md:mt-6 mb-2 big-button">
+                  <button onClick={handleClick} className="mt-3 md:mt-6 mb-2 big-button">
                      Zur Kasse
                   </button>
                </>

@@ -172,7 +172,7 @@ export default function PhoneGrid() {
                   ( {filterText} ({filteredSorted.length}) | {sortText} )
                </h2>
                {filteredSorted.length === 0 && <span className="block my-10">Keine Produkte für „{searchQuery}“ gefunden.</span>}
-               <hr className="border border-black" />
+               <hr className="border border-gray-900" />
             </>
          )}
       </>

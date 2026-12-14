@@ -15,7 +15,7 @@ export default function CartButton({ handleAdd, id, big = false }: CartButtonPro
       <button
          type="button"
          onClick={handleClick}
-         className={`${big ? "w-full px-4 py-3 text-xs my-3 sm:my-4 md:my-6" : "mt-2"} px-0 py-3 sm:py-3 text-xs sm:text-sm md:text-base xl:text-lg bg-accent md:bg-gray-50 md:hover:bg-accent hover:bg-accent border border-gray-900 rounded-[0.25rem] sm:rounded-lg duration-100`}
+         className={`${big ? "w-full px-4 py-3 text-xs my-3 sm:my-4 md:my-6" : "mt-2"} px-0 py-3 sm:py-3 text-xs sm:text-sm md:text-base xl:text-lg bg-accent md:bg-gray-50 hover:bg-accent  border border-gray-900 rounded-[0.25rem] sm:rounded-lg duration-100`}
       >
          In den Warenkorb
       </button>

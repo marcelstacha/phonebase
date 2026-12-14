@@ -25,9 +25,9 @@ export default function Home() {
                   <Splash />
                </NavLink>
                <ShuffledGrid />
-               <hr className="bg-gray-200 my-8 md:h-[3px] blockh-[2px]" />
+               <hr className="block bg-gray-200 my-5 lg:my-8 h-[2px] md:h-[3px]" />
                <BestPhones phones={phones} />
-               <hr className="bg-gray-200 my-8 md:h-[3px] blockh-[2px]" />
+               <hr className="block bg-gray-200 my-5 lg:my-8 h-[2px] md:h-[3px]" />
                <Brands />
             </motion.div>
          </AnimatePresence>

@@ -72,10 +72,7 @@ export default function User() {
                   <hr className="mt-8 mb-6" />
                   <h2 className="mb-3">{orderNumberText}</h2>
                   <OrderList />
-                  <button
-                     className="xl:hidden block hover:bg-[rgb(57,255,20)] border border-gray-900 text-sm sm:text-base big-button"
-                     onClick={scrollToTop}
-                  >
+                  <button className="xl:hidden block border border-gray-900 text-sm sm:text-base big-button" onClick={scrollToTop}>
                      Nach oben
                   </button>
                </>

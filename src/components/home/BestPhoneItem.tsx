@@ -83,7 +83,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
    return (
       <>
          <NavLink to={`/phonedetail/${phone.id}`}>
-            <button className="group relative md:hover:bg-gray-200 md:hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
+            <button className="group relative hover:bg-gray-200 hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
                <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 py-1 rounded-full lg:w-full sm:size-fit lg:text-white">
                   <span className="left-0 absolute pl-4">{icon}</span>
                   <div className="flex lg:flex-row flex-col items-center lg:gap-1 text-center">

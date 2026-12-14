@@ -11,7 +11,7 @@ export default function FilterButton({ children, value, filterBy, filterHandler 
    function getStyle() {
       const isActive = filterBy === value;
       const baseStyle = `border border-gray-900 px-[0.40rem] 2xl:py-3
-       ${isActive ? "bg-accent md:hover:bg-gray-700 md:hover:text-white" : "md:hover:bg-gray-200 bg-white"}
+       ${isActive ? "bg-accent hover:bg-gray-700 hover:text-white" : "hover:bg-gray-200 bg-white"}
        text-gray-900 text-xs sm:text-base md:px-3 lg:px-4 max-[350px]:px-1 `;
 
       return baseStyle;
