@@ -19,6 +19,8 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
       return null;
    }
 
+   const phone = item[bestPhoneId];
+
    let text: string[];
    let val: number;
    let unit: string;
@@ -31,7 +33,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
    switch (category) {
       case "battery":
          text = ["Höchste", "Akkukapazität"];
-         val = item[bestPhoneId].battery;
+         val = phone.battery;
          unit = "mAh";
          icon = <BatteryFull className={iconClass} />;
          front = false;
@@ -39,7 +41,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
       case "lightest":
          text = ["Geringstes", "Gewicht"];
-         val = item[bestPhoneId].weight;
+         val = phone.weight;
          unit = "g";
          icon = <Feather className={iconClass} />;
          front = false;
@@ -47,7 +49,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
       case "biggest":
          text = ["Größtes", "Display"];
-         val = item[bestPhoneId].screen;
+         val = phone.screen;
          unit = '"';
          icon = <Maximize2 className={iconClass} />;
          front = true;
@@ -55,7 +57,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
       case "smallest":
          text = ["Kleinstes", "Display"];
-         val = item[bestPhoneId].screen;
+         val = phone.screen;
          unit = '"';
          icon = <Minimize2 className={iconClass} />;
          front = true;
@@ -63,7 +65,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
       case "thinnest":
          text = ["Dünnstes", "Gehäuse"];
-         val = item[bestPhoneId].dimensions.depth;
+         val = phone.dimensions.depth;
          unit = "mm";
          icon = <FoldHorizontal className={iconClass} />;
          front = false;
@@ -71,7 +73,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
       case "fastest":
          text = ["Schnellstes", "Aufladen"];
-         val = item[bestPhoneId].charging;
+         val = phone.charging;
          unit = "W";
          icon = <Zap className={iconClass} />;
          front = false;
@@ -80,7 +82,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
    return (
       <>
-         <NavLink to={`/phonedetail/${item[bestPhoneId].id}`}>
+         <NavLink to={`/phonedetail/${phone.id}`}>
             <button className="group relative md:hover:bg-gray-200 md:hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
                <div className="flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 py-1 rounded-full lg:w-full sm:size-fit lg:text-white">
                   <div className="flex lg:flex-row flex-col items-center lg:gap-1 lg:mr-[3px] text-center">
@@ -95,8 +97,8 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                </div>
                <div className="hidden sm:block relative m-auto my-2 lg:my-4 xl:my-5 w-fit">
                   <img
-                     alt={`${item[bestPhoneId].brand} ${item[bestPhoneId].name}`}
-                     src={`${item[bestPhoneId].img}-${front ? "2" : "1"}.jpg`}
+                     alt={`${phone.brand} ${phone.name}`}
+                     src={`${phone.img}-${front ? "2" : "1"}.jpg`}
                      className="max-h-20 lg:max-h-40 xl:max-h-52 object-contain"
                   />
                   <span className="top-1/2 right-1/2 absolute flex justify-center items-center p-2 -translate-y-1/2 translate-x-1/2">
@@ -105,11 +107,9 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                </div>
                <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
                <span className="flex flex-col justify-center p-0">
-                  <h1 className="font-bold text-sm min-[500px]:text-base md:text-lg lg:text-xl truncate transition-all">
-                     {item[bestPhoneId].brand}
-                  </h1>
+                  <h1 className="font-bold text-sm min-[500px]:text-base md:text-lg lg:text-xl truncate transition-all">{phone.brand}</h1>
                   <h1 className="px-1 font-medium text-[0.75rem] md:text-md min-[500px]:text-base lg:text-lg truncate transition-all">
-                     {item[bestPhoneId].name}
+                     {phone.name}
                   </h1>
                </span>
             </button>
