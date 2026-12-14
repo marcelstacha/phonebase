@@ -22,6 +22,7 @@ export default function SearchMobile() {
    const navigate = useNavigate();
    const wrapperRef = useRef<HTMLDivElement>(null);
    const inputRef = useRef<HTMLInputElement>(null);
+   const closeTimeoutRef = useRef<number | undefined>(undefined);
 
    useEffect(() => {
       if (isSearching) {
@@ -50,6 +51,8 @@ export default function SearchMobile() {
    }
 
    function handleOpen() {
+      window.clearTimeout(closeTimeoutRef.current);
+
       setAnimateHide(false);
       setCanOpen(true);
 
@@ -61,7 +64,8 @@ export default function SearchMobile() {
 
    function handleClose() {
       setAnimateHide(true);
-      setTimeout(() => {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = window.setTimeout(() => {
          setCanOpen(false);
       }, 200);
    }
@@ -83,6 +87,7 @@ export default function SearchMobile() {
 
       navigate(`/phonegrid?q=${encodeURIComponent(trimmed)}`);
       setQuery("");
+      inputRef.current?.blur();
    }
 
    return (
