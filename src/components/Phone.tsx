@@ -20,8 +20,8 @@ export default function Phone({ id, img, name, brand, price }: PhoneProps) {
 
    return (
       <>
-         <button
-            className="group flex flex-col bg-white group-hover:shadow-[0_0px_14px_rgba(0,0,0,0.3)] hover:brightness-105 px-1 sm:px-2 pt-4 sm:pt-4 pb-1 sm:pb-2 border border-gray-900 rounded-md sm:rounded-xl w-full has-[button:active]:scale-100 transition-all duration-100"
+         <div
+            className="group flex flex-col bg-white group-hover:shadow-[0_0px_14px_rgba(0,0,0,0.3)] hover:brightness-105 px-1 sm:px-2 pt-4 sm:pt-4 pb-1 sm:pb-2 border border-gray-900 rounded-md sm:rounded-xl w-full active:scale-[0.96] has-[button:active]:scale-100 transition-all duration-100 will-change-transform"
             onMouseEnter={() => setImageToggle(true)}
             onMouseLeave={() => setImageToggle(false)}
          >
@@ -43,7 +43,7 @@ export default function Phone({ id, img, name, brand, price }: PhoneProps) {
                <h2 className="mt-1 sm:mt-2 text-sm md:text-base xl:text-lg text-center transition-all price">{formatPrice(price)}</h2>
             </span>
             <CartButton handleAdd={handleAdd} id={id} />
-         </button>
+         </div>
       </>
    );
 }

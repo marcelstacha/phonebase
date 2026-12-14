@@ -24,6 +24,11 @@ export default function PhoneGrid() {
    const [searchParams, setSearchParams] = useSearchParams();
    const searchQuery = searchParams.get("q") ?? "";
 
+   let displayQuery = searchQuery;
+   if (searchQuery.length > 10) {
+      displayQuery = searchQuery.slice(0, 10) + "...";
+   }
+
    const { filteredSorted, sortText, filterText } = useMemo(() => {
       let sortText = "";
       let filterText = "";
@@ -81,10 +86,19 @@ export default function PhoneGrid() {
       setFilterBy(e.currentTarget.value);
    }
 
+   function searchX() {
+      return (
+         <button type="button" onClick={() => setSearchParams({})} aria-label="Suche zurücksetzen" className="p-0">
+            <XCircleIcon className="w-5 sm:w-6 lg:w-8 2xl:w-10 h-5 sm:h-7 lg:h-8 2xl:h-10 text-gray-900 hover:text-red-600 transition" />
+         </button>
+      );
+   }
+
    return (
       <>
-         <Heading>Produkte</Heading>
-
+         <Heading>
+            {searchQuery ? `Suche: ${displayQuery}` : "Produkte"} {searchQuery && searchX()}
+         </Heading>
          {error ? (
             <div className="flex flex-col">
                <span className="my-10 font-bold text-xl">Fehler beim Abrufen der Produkte</span>
@@ -94,16 +108,6 @@ export default function PhoneGrid() {
             <span className="my-10 font-bold text-xl">Lade Produkte</span>
          ) : (
             <>
-               {searchQuery && (
-                  <div className="sm:top-24 md:top-[6.55rem] lg:top-24 2xl:top-20 xl:top-[3.75rem] md:absolute flex justify-center items-center gap-1 mb-3 text-sm sm:text-base">
-                     <span>
-                        Suche: <b>„{searchQuery}“</b>
-                     </span>
-                     <button type="button" onClick={() => setSearchParams({})} aria-label="Suche zurücksetzen" className="flex p-0">
-                        <XCircleIcon className="w-6 h-6 text-gray-900 hover:text-red-600 transition" />
-                     </button>
-                  </div>
-               )}
                <div className="flex flex-row justify-between items-center lg:mx-auto mb-1 sm:mb-2 w-full">
                   <div className="flex items-center gap-1 sm:gap-2">
                      <FilterButton filterBy={filterBy} filterHandler={filterHandler} value="all">

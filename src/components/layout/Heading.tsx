@@ -1,18 +1,9 @@
 import { ReactNode } from "react";
-import { useLocation } from "react-router-dom";
 
 export default function Heading({ children }: { children: ReactNode }) {
-   const location = useLocation();
-
-   const isGrid = location.pathname === "/phonegrid";
-
    return (
       <>
-         <h1
-            className={`font-semibold lg:text-6xl xl:text-5xl text-2xl sm:text-4xl md:text-5xl 2xl:text-7xl transition-all
-      ${isGrid ? "my-2 sm:my-3 md:my-4 lg:my-5 2xl:mt-7 2xl:-mb-9 xl:-mb-10" : "my-2 lg:my-3 2xl:my-7 xl:my-6"}
-         `}
-         >
+         <h1 className="flex justify-center gap-1 sm:gap-2 lg:gap-3 my-3 sm:my-4 md:my-5 lg:my-6 2xl:my-8 xl:my-7 font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl 1">
             {children}
          </h1>
       </>

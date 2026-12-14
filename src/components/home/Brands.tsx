@@ -16,6 +16,7 @@ export default function Brands() {
 
    function handleClick(brand: string) {
       navigate(`/phonegrid?q=${encodeURIComponent(brand)}`);
+      window.scrollTo(0, 0);
    }
 
    return (
