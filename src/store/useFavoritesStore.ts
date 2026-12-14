@@ -63,7 +63,7 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
                user_id: user.id,
             });
             if (error) {
-               console.error(error.message);
+               throw error;
             }
          }
          await get().fetchFavorites();
@@ -81,6 +81,7 @@ export const useFavoritesStore = create<FavoritesState>()(function (set, get) {
          const { error } = await supabase.from("favorites").delete().eq("product_id", id).eq("user_id", user.id);
          if (error) {
             console.error(error.message + "Fehler beim Löschen von Favoriten");
+            await get().fetchFavorites();
          }
       },
    };
