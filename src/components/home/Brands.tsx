@@ -3,7 +3,7 @@ import { useProductsStore } from "../../store/useProductsStore";
 import SubHeading from "../layout/SubHeading";
 
 export default function Brands() {
-   const { phones } = useProductsStore();
+   const phones = useProductsStore((state) => state.phones);
    const brands = new Set<string>();
 
    for (const phone of phones) {

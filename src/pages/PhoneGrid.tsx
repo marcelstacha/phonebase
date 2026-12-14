@@ -27,7 +27,7 @@ export default function PhoneGrid() {
    const { filteredSorted, sortText, filterText } = useMemo(() => {
       let sortText = "";
       let filterText = "";
-      let filtered = phones || [];
+      let filtered = phones;
 
       const q = searchQuery.toLowerCase();
       if (q) {
@@ -36,7 +36,6 @@ export default function PhoneGrid() {
 
       //filtern
       if (filterBy === "all") {
-         //filtered = phones || [];
          filterText = "Alle";
       } else if (filterBy === "default") {
          filtered = filtered.filter((phone) => phone.foldable === false);
@@ -79,7 +78,7 @@ export default function PhoneGrid() {
    }
 
    function filterHandler(e: MouseEvent<HTMLButtonElement>) {
-      setFilterBy((e.currentTarget as HTMLButtonElement).value);
+      setFilterBy(e.currentTarget.value);
    }
 
    return (
@@ -175,7 +174,3 @@ export default function PhoneGrid() {
       </>
    );
 }
-
-/*
-[{filterText} ({filteredSorted.length}) / {sortText}]
-*/

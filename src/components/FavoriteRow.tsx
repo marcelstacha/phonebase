@@ -19,7 +19,7 @@ export default function FavoriteRow({ item }: { item: FavoritesProps }) {
 
    return (
       <>
-         <tr key={item.fav_id} className="group w-full text-xs lg:text-base cursor-pointer">
+         <tr className="group w-full text-xs lg:text-base cursor-pointer">
             <td className="xl:group-hover:bg-gray-100 pr-0 pl-0 h-[1px] size-10 sm:size-16 md:size-20 xl:size-20">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center w-full h-full">
                   <img

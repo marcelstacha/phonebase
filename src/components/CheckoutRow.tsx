@@ -9,7 +9,7 @@ interface CheckoutRowProps {
 export default function CheckoutRow({ item, index }: CheckoutRowProps) {
    return (
       <>
-         <tr key={item.prod_id} className="text-[0.65rem] sm:text-base lg:text-lg">
+         <tr className="text-[0.65rem] sm:text-base lg:text-lg">
             <td className="hidden min-[400px]:table-cell px-2 sm:px-3 md:px-4">{index + 1}</td>
             <td className="w-full max-w-0 text-left">
                <div className="flex px-0 leading-3 sm:leading-8 lg:leading-10">

@@ -5,7 +5,7 @@ const name = "local-cart";
 
 export function getLocalArray(): number[] {
    const local = localStorage.getItem(name);
-   if (local && local !== undefined) {
+   if (local) {
       try {
          return JSON.parse(local);
       } catch (error) {
@@ -26,7 +26,6 @@ export function setLocalStorage(id: number) {
    if (!currentArray.includes(id)) {
       const newArray = [...currentArray, id];
       localStorage.setItem(name, JSON.stringify(newArray));
-      window.dispatchEvent(new Event("ls-updated"));
    }
 }
 
