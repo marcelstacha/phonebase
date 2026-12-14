@@ -65,7 +65,7 @@ export default function BestPhones({ phones }: { phones: PhoneProps[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.75 }}
-            className="gap-2 lg:gap-10 xl:gap-5 grid grid-cols-2 2xl:grid-cols-3"
+            className="gap-2 lg:gap-4 xl:gap-5 grid grid-cols-2 2xl:grid-cols-3"
          >
             <BestPhoneItem category={"biggest"} item={biggestScreen} />
             <BestPhoneItem category={"fastest"} item={fastestCharging} />

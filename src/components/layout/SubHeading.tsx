@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export default function SubHeading({ children }: { children: ReactNode }) {
    return (
       <>
-         <div className="pb-5 lg:pb-8 font-bold text-xl sm:text-2xl lg:text-2xl">{children}</div>
+         <h2 className="pb-5 lg:pb-8 font-bold text-xl sm:text-2xl md:text-3xl lg:text-4xl">{children}</h2>
       </>
    );
 }

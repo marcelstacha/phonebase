@@ -28,11 +28,11 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
    let front: boolean;
 
    const iconClass =
-      "w-4 sm:w-5 sm:h-5 xl:w-7 lg:w-6 h-4 lg:h-6 xl:h-7 text-white group-hover:text-accent [filter:drop-shadow(0_0px_3px_rgba(0,0,0,0.5))_drop-shadow(0_0px_5px_rgba(0,0,0,0.5))_drop-shadow(0_0px_26px_rgba(0,0,0,0.33))_drop-shadow(0_0px_36px_rgba(0,0,0,0.33))]";
+      "w-4 sm:w-[22px] sm:h-[22px] h-4 text-white hidden lg:block group-hover:text-accent [filter:drop-shadow(0_0px_3px_rgba(0,0,0,0.5))_drop-shadow(0_0px_5px_rgba(0,0,0,0.5))_drop-shadow(0_0px_26px_rgba(0,0,0,0.33))_drop-shadow(0_0px_36px_rgba(0,0,0,0.33))]";
 
    switch (category) {
       case "battery":
-         text = ["Höchste", "Akkukapazität"];
+         text = ["Größter", "Akku"];
          val = phone.battery;
          unit = "mAh";
          icon = <BatteryFull className={iconClass} />;
@@ -72,7 +72,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
          break;
 
       case "fastest":
-         text = ["Schnellstes", "Aufladen"];
+         text = ["Schnellstes", "Laden"];
          val = phone.charging;
          unit = "W";
          icon = <Zap className={iconClass} />;
@@ -84,16 +84,20 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
       <>
          <NavLink to={`/phonedetail/${phone.id}`}>
             <button className="group relative md:hover:bg-gray-200 md:hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
-               <div className="flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 py-1 rounded-full lg:w-full sm:size-fit lg:text-white">
-                  <div className="flex lg:flex-row flex-col items-center lg:gap-1 lg:mr-[3px] text-center">
-                     <span className="p-0 w-auto font-bold text-xs sm:text-sm lg:text-base leading-1">{text[0]}</span>
-                     <span className="p-0 lg:p-0 w-auto font-bold text-xs sm:text-sm lg:text-base leading-none">{text[1]}</span>
-                     <span className="hidden lg:block p-0 w-auto font-bold text-sm sm:text-sm lg:text-base leading-none">:</span>
+               <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 py-1 rounded-full lg:w-full sm:size-fit lg:text-white">
+                  <span className="left-0 absolute pl-4">{icon}</span>
+                  <div className="flex lg:flex-row flex-col items-center lg:gap-1 text-center">
+                     <div className="flex items-center gap-1">
+                        <span className="p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-1">{text[0]}</span>
+                        <span className="p-0 lg:p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-none">{text[1]}</span>
+                        <span className="hidden lg:block p-0 w-auto font-bold text-sm sm:text-sm lg:text-base leading-none">:</span>
+                     </div>
+                     <span className="flex flex-row bg-gray-900 lg:bg-transparent lg:m-0 my-1 lg:mt-[1px] lg:ml-[3px] px-3 md:px-4 lg:px-0 py-0.5 lg:pb-[2px] rounded-full font-normal text-accent text-md sm:text-base lg:text-lg price">
+                        {val}
+                        <div className="pl-[0.125rem] tracking-wider">{unit}</div>
+                     </span>
                   </div>
-                  <span className="flex flex-row bg-gray-900 lg:bg-transparent lg:m-0 my-1 lg:mt-[1px] lg:ml-[3px] px-3 md:px-4 lg:px-0 py-0.5 lg:pb-[2px] rounded-full font-normal text-accent text-md sm:text-base lg:text-lg price">
-                     {val}
-                     <div className="pl-[0.125rem] tracking-wider">{unit}</div>
-                  </span>
+                  <span className="right-0 absolute pr-4">{icon}</span>
                </div>
                <div className="hidden sm:block relative m-auto my-2 lg:my-4 xl:my-5 w-fit">
                   <img
@@ -101,14 +105,13 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                      src={`${phone.img}-${front ? "2" : "1"}.jpg`}
                      className="max-h-20 lg:max-h-40 xl:max-h-52 object-contain"
                   />
-                  <span className="top-1/2 right-1/2 absolute flex justify-center items-center p-2 -translate-y-1/2 translate-x-1/2">
-                     {icon}
-                  </span>
                </div>
                <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
                <span className="flex flex-col justify-center p-0">
-                  <h1 className="font-bold text-sm min-[500px]:text-base md:text-lg lg:text-xl truncate transition-all">{phone.brand}</h1>
-                  <h1 className="px-1 font-medium text-[0.75rem] md:text-md min-[500px]:text-base lg:text-lg truncate transition-all">
+                  <h1 className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
+                     {phone.brand}
+                  </h1>
+                  <h1 className="px-1 font-medium text-[0.75rem] min-[500px]:text-base sm:text-lg md:text-xl lg:text-2xl truncate transition-all">
                      {phone.name}
                   </h1>
                </span>

@@ -76,7 +76,7 @@ export default function ShuffledGrid() {
             <div className="opacity-95">
                <div className="absolute inset-0 flex justify-center items-center">
                   {" "}
-                  <span className="p-0 font-bold [-webkit-text-stroke:8px_rgba(0,0,0,1)] md:[-webkit-text-stroke:10px_rgba(0,0,0,1)] lg:[-webkit-text-stroke:16px_rgba(0,0,0,1)] 2xl:text-[4.2rem] text-2xl sm:text-4xl md:text-5xl lg:text-6xl transition duration-300">
+                  <span className="p-0 font-bold [-webkit-text-stroke:6px_rgba(0,0,0,1)] sm:[-webkit-text-stroke:8px_rgba(0,0,0,1)] md:[-webkit-text-stroke:10px_rgba(0,0,0,1)] lg:[-webkit-text-stroke:13px_rgba(0,0,0,1)] 2xl:[-webkit-text-stroke:14px_rgba(0,0,0,1)] 2xl:text-[4.2rem] xl:[-webkit-text-stroke:12px_rgba(0,0,0,1)] text-2xl sm:text-4xl md:text-5xl lg:text-6xl transition duration-300">
                      Alle Produkte
                   </span>
                </div>
