@@ -68,7 +68,7 @@
    }
 
    .big-button {
-      @apply mt-2 m-auto text-xs w-48 h-12 sm:w-64 sm:text-lg sm:h-16 border-gray-900 border cursor-pointer hover:bg-accent;
+      @apply mt-2 m-auto text-xs w-48 h-12 sm:w-64 sm:text-lg sm:h-16 border-gray-900 border cursor-pointer hover:bg-accent active:bg-accent;
    }
 }
 
@@ -124,7 +124,7 @@ table > tbody > tr > td:nth-child(1) {
 }
 
 .length {
-   -webkit-text-stroke: 3px #f0f0f0;
+   -webkit-text-stroke: 3.2px white;
 }
 
 @media (max-width: 520px) {

@@ -84,7 +84,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
       <>
          <NavLink to={`/phonedetail/${phone.id}`}>
             <button className="group relative hover:bg-gray-200 hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
-               <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 py-1 rounded-full lg:w-full sm:size-fit lg:text-white">
+               <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 sm:py-1 rounded-full lg:w-full h-12 sm:h-auto sm:size-fit lg:text-white">
                   <span className="left-0 absolute pl-4">{icon}</span>
                   <div className="flex lg:flex-row flex-col items-center lg:gap-1 text-center">
                      <div className="flex items-center gap-1">
@@ -107,7 +107,7 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
                   />
                </div>
                <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
-               <span className="flex flex-col justify-center p-0">
+               <span className="flex flex-col justify-center p-0 h-12 sm:h-auto">
                   <h1 className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
                      {phone.brand}
                   </h1>
