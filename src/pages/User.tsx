@@ -74,7 +74,6 @@ export default function User() {
          <div
             className={`flex flex-col justify-center m-auto p-6 sm:p-8 lg:p-10 text-sm sm:text-base lg:text-lg text-nowrap bg-white border ${borderColor} rounded-lg transition-colors duration-1000`}
          >
-            {!user && error && <div>Fehler</div>}
             {user ? (
                <>
                   <div>Nutzer</div>
@@ -95,9 +94,7 @@ export default function User() {
                </>
             ) : (
                <div className="flex flex-col justify-center">
-                  {error && error.toString().length > 0 && (
-                     <div className="flex justify-center mb-8 font-semibold text-red-500">Falsche Login-Daten</div>
-                  )}
+                  {error && <div className="flex justify-center mb-8 font-semibold text-red-500">Falsche Login-Daten</div>}
                   <form className="flex flex-col gap-4 hover:bg-opacity-50 m-auto" onSubmit={handleLogin}>
                      <input name="email" type="email" placeholder="E-Mail" />
                      <input className="" name="password" type="password" placeholder="Passwort" />
