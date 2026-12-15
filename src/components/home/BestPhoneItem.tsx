@@ -82,40 +82,41 @@ export default function BestPhoneItem({ category, item }: BestPhoneItemProps) {
 
    return (
       <>
-         <NavLink to={`/phonedetail/${phone.id}`}>
-            <button className="group relative hover:bg-gray-200 hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden transition duration-200 cursor-pointer">
-               <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 sm:py-1 rounded-full lg:w-full h-12 sm:h-auto sm:size-fit lg:text-white">
-                  <span className="left-0 absolute pl-4">{icon}</span>
-                  <div className="flex lg:flex-row flex-col items-center lg:gap-1 text-center">
-                     <div className="flex items-center gap-1">
-                        <span className="p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-1">{text[0]}</span>
-                        <span className="p-0 lg:p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-none">{text[1]}</span>
-                        <span className="hidden lg:block p-0 w-auto font-bold text-sm sm:text-sm lg:text-base leading-none">:</span>
-                     </div>
-                     <span className="flex flex-row bg-gray-900 lg:bg-transparent lg:m-0 my-1 lg:mt-[1px] lg:ml-[3px] px-3 md:px-4 lg:px-0 py-0.5 lg:pb-[2px] rounded-full font-normal text-accent text-md sm:text-base lg:text-lg price">
-                        {val}
-                        <div className="pl-[0.125rem] tracking-wider">{unit}</div>
-                     </span>
+         <NavLink
+            to={`/phonedetail/${phone.id}`}
+            className="group block relative hover:bg-gray-200 hover:brightness-105 p-2 sm:p-4 lg:p-5 xl:p-6 sm:pt-3 border border-gray-900 rounded-lg w-full overflow-hidden active:scale-[0.96] transition duration-200"
+         >
+            <div className="relative flex lg:flex-row flex-col justify-center items-center lg:bg-gray-900 m-auto lg:mb-6 p-6 sm:px-0 sm:py-1 rounded-full lg:w-full h-12 sm:h-auto sm:size-fit lg:text-white">
+               <span className="left-0 absolute pl-4">{icon}</span>
+               <div className="flex lg:flex-row flex-col items-center lg:gap-1 text-center">
+                  <div className="flex items-center gap-1">
+                     <span className="p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-1">{text[0]}</span>
+                     <span className="p-0 lg:p-0 w-auto font-bold text-xs sm:text-base lg:text-base leading-none">{text[1]}</span>
+                     <span className="hidden lg:block p-0 w-auto font-bold text-sm sm:text-sm lg:text-base leading-none">:</span>
                   </div>
-                  <span className="right-0 absolute pr-4">{icon}</span>
+                  <span className="flex flex-row bg-gray-900 lg:bg-transparent lg:m-0 my-1 lg:mt-[1px] lg:ml-[3px] px-3 md:px-4 lg:px-0 py-0.5 lg:pb-[2px] rounded-full font-normal text-accent text-md sm:text-base lg:text-lg price">
+                     {val}
+                     <div className="pl-[0.125rem] tracking-wider">{unit}</div>
+                  </span>
                </div>
-               <div className="hidden sm:block relative m-auto my-2 lg:my-4 xl:my-5 w-fit">
-                  <img
-                     alt={`${phone.brand} ${phone.name}`}
-                     src={`${phone.img}-${front ? "2" : "1"}.jpg`}
-                     className="max-h-20 lg:max-h-40 xl:max-h-52 object-contain"
-                  />
+               <span className="right-0 absolute pr-4">{icon}</span>
+            </div>
+            <div className="hidden sm:block relative m-auto my-2 lg:my-8 w-fit">
+               <img
+                  alt={`${phone.brand} ${phone.name}`}
+                  src={`${phone.img}-${front ? "2" : "1"}.jpg`}
+                  className="max-h-20 lg:max-h-40 xl:max-h-52 object-contain"
+               />
+            </div>
+            <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
+            <span className="flex flex-col justify-center p-0 h-12 sm:h-auto">
+               <div className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
+                  {phone.brand}
                </div>
-               <hr className="sm:hidden block bg-gray-900 m-1 mb-2 h-[2px]" />
-               <span className="flex flex-col justify-center p-0 h-12 sm:h-auto">
-                  <div className="font-bold text-base min-[500px]:text-lg sm:text-xl md:text-2xl lg:text-3xl truncate transition-all">
-                     {phone.brand}
-                  </div>
-                  <div className="px-1 font-medium text-[0.75rem] min-[500px]:text-base sm:text-lg md:text-xl lg:text-2xl truncate transition-all">
-                     {phone.name}
-                  </div>
-               </span>
-            </button>
+               <div className="px-1 font-medium text-[0.75rem] min-[500px]:text-base sm:text-lg md:text-xl lg:text-2xl truncate transition-all">
+                  {phone.name}
+               </div>
+            </span>
          </NavLink>
       </>
    );

@@ -12,13 +12,14 @@ export default function Confirmation() {
                   <Heading>Vielen Dank für Ihren Einkauf!</Heading>
                </div>
                <CheckBadgeIcon className="stroke-green-500 m-auto my-8 md:my-16 w-24" />
-               <NavLink to="/user">
-                  <button className="flex flex-row justify-center items-center gap-2 bg-transparent hover:bg-white m-auto px-4 py-4 border border-gray-900 rounded-lg sm:w-64 text-lg">
-                     <span>Bestellungen</span>
-                     <span>
-                        <UserCircleIcon className="stroke-primary w-7 h-7" />
-                     </span>
-                  </button>
+               <NavLink
+                  to="/user"
+                  className="group flex flex-row justify-center items-center gap-2 bg-transparent bg-white hover:bg-accent m-auto px-4 py-4 border border-gray-900 rounded-lg w-fit sm:w-64 text-lg active:scale-[0.96] transition"
+               >
+                  <span>Bestellungen</span>
+                  <span>
+                     <UserCircleIcon className="stroke-primary group-hover:stroke-gray-900 w-7 h-7" />
+                  </span>
                </NavLink>
             </motion.div>
          </AnimatePresence>

@@ -137,7 +137,7 @@ export default function SearchMobile() {
                               <NavLink key={result.id} to={`/phonedetail/${result.id}`}>
                                  <li className="border-b-2" onClick={touchSearchItemHandler}>
                                     <span className="flex items-center m-auto p-0 py-1 w-64 text-sm">
-                                       <img className="mr-2 size-9 object-contain" src={`${result.img}-1.jpg`} />
+                                       <img alt="" className="mr-2 size-9 object-contain" src={`${result.img}-1.jpg`} />
                                        <span className="p-0 font-bold">{result.brand}</span>
                                        <span className="font-medium">{result.name}</span>
                                     </span>
