@@ -16,7 +16,7 @@ export default function CartRow({ item }: { item: CartProps }) {
             <td className="group-hover:bg-gray-100 pr-0 pl-0 xl:w-20 xl:h-28 size-10 sm:size-16 md:size-20">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center w-full h-full">
                   <img
-                     className="group-hover:brightness-105 m-auto p-[2px] sm:py-2 h-full xl:h-24 object-contain transition"
+                     className="group-hover:brightness-105 p-[2px] md:p-0 sm:py-2 md:py-2 h-auto object-contain aspect-square transition"
                      src={`${item.img}-1.jpg`}
                      alt={`${item.brand} ${item.name}`}
                   />
@@ -35,13 +35,13 @@ export default function CartRow({ item }: { item: CartProps }) {
                   {clean(item.price)} €
                </NavLink>
             </td>
-            <td
-               className="group/delete group-hover:bg-gray-100 pr-0 pl-0 h-[1px] size-10 sm:size-16 md:size-20 xl:size-20"
-               onClick={() => removeFromCart(id)}
-            >
-               <div className="flex justify-center items-center w-full h-full">
-                  <DeleteIcon style={"md:w-7 md:h-7 w-4 h-4 sm:w-6 sm:h-6 p-0 lg:w-10 lg:h-10"} item={item} />
-               </div>
+            <td className="group/delete group-hover:bg-gray-100 pr-0 pl-0 h-[1px] size-10 sm:size-16 md:size-20 xl:size-20 aspect-square">
+               <DeleteIcon
+                  style={"md:w-7 md:h-7 w-4 h-4 sm:w-6 sm:h-6 p-0 lg:w-10 lg:h-10"}
+                  buttonStyle={"flex justify-center items-center w-full h-full"}
+                  item={item}
+                  handleDelete={removeFromCart}
+               />
             </td>
          </tr>
       </>

@@ -16,7 +16,7 @@ export default function Confirmation() {
                <CheckBadgeIcon className="stroke-green-500 m-auto my-8 md:my-16 w-24" />
                <NavLink
                   to="/user"
-                  className="group flex flex-row justify-center items-center gap-2 bg-transparent bg-white hover:bg-accent m-auto px-4 py-4 border border-gray-900 rounded-lg w-fit sm:w-64 text-lg active:scale-[0.96] transition"
+                  className="group flex flex-row justify-center items-center gap-2 bg-transparent bg-white hover:bg-accent m-auto px-4 py-4 border border-gray-900 rounded-lg w-fit sm:w-64 text-lg transition press"
                >
                   <span>Bestellungen</span>
                   <span>

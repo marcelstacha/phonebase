@@ -73,13 +73,17 @@ export default function PhoneDetail() {
             exit={{ opacity: 0, backgroundColor: "white" }}
             transition={{ duration: 0.45 }}
          >
-            <div className="flex justify-self-center mt-8 xl:mt-12 cursor-pointer" onClick={() => setImageToggle((pre) => !pre)}>
+            <button
+               className="flex justify-self-center mt-8 xl:mt-12 p-0 cursor-pointer"
+               onClick={() => setImageToggle((pre) => !pre)}
+               aria-label="Handy umdrehen"
+            >
                <img
                   alt={`${phone.brand} ${phone.name}, ${imageToggle ? "Vorderseite" : "Rückseite"}`}
                   src={`${phone.img}-${imageToggle ? "2" : "1"}.jpg`}
                   className="m-auto max-[400px]:pt-[1.2rem] h-[13rem] sm:h-[20rem] md:h-[25rem] object-contain aspect-square"
                ></img>
-            </div>
+            </button>
             <h1 className="flex flex-col md:gap-2 py-2 md:py-4 lg:py-6 sm:pt-4">
                <div className="font-bold text-3xl sm:text-4xl md:text-5xl">{phone.brand}</div>
                <div className="text-lg sm:text-2xl md:text-3xl">{phone.name}</div>
@@ -97,9 +101,9 @@ export default function PhoneDetail() {
                      <HeartIcon isPreview={false} id={phone.id} />
                   </div>
                )}
-               <div className="group top-4 left-14 absolute" onClick={handleBack}>
-                  <ArrowUturnLeftIcon className="sm:top-2 md:top-2 lg:top-3 right-4 sm:right-1 md:right-0 lg:-right-2 absolute w-6 sm:w-7 md:w-8 lg:w-9 h-6 sm:h-7 md:h-8 lg:h-9 text-gray-900 group-hover:text-gray-600 cursor-pointer" />
-               </div>
+               <button type="button" className="group top-4 left-14 absolute p-0" onClick={handleBack}>
+                  <ArrowUturnLeftIcon className="sm:top-2 md:top-2 lg:top-3 right-4 sm:right-1 md:right-0 lg:-right-2 absolute w-6 sm:w-7 md:w-8 lg:w-9 h-6 sm:h-7 md:h-8 lg:h-9 text-gray-900 group-hover:text-gray-600" />
+               </button>
                <p className="p-0 text-[0.82rem] 2xl:text-[1.35rem] sm:text-base xl:text-xl text-justify 2xl:leading-7">
                   Das{" "}
                   <b>

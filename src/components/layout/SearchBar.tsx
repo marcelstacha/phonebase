@@ -67,10 +67,9 @@ export default function SearchBar() {
                   ></input>
                </form>
                {debouncedQuery.length > 0 && (
-                  <XCircleIcon
-                     className="top-1 right-1 z-50 absolute w-7 h-7 text-gray-900 hover:text-red-600 transition-all cursor-pointer"
-                     onClick={() => setQuery("")}
-                  />
+                  <button onClick={() => setQuery("")} className="top-1 right-1 z-50 absolute p-0">
+                     <XCircleIcon className="w-7 h-7 text-gray-900 hover:text-red-600 transition-all cursor-pointer" />
+                  </button>
                )}
             </div>
 

@@ -87,12 +87,28 @@ export default function SearchMobile() {
       inputRef.current?.blur();
    }
 
+   function handleToggle() {
+      if (canOpen && !animateHide) {
+         inputRef.current?.blur();
+         handleClose();
+      } else {
+         handleOpen();
+      }
+   }
+
    return (
       <>
          <div ref={wrapperRef} onBlur={handleBlur} className="lg:hidden">
-            <span className="group flex items-center px-0 sm:px-2 cursor-pointer" onClick={handleOpen}>
+            <button
+               type="button"
+               className="group flex items-center p-0 sm:px-2"
+               onMouseDown={(e) => e.preventDefault()}
+               onClick={handleToggle}
+               aria-label="Suche"
+               aria-expanded={canOpen && !animateHide}
+            >
                <MagnifyingGlassIcon className="w-5 sm:w-6 h-5 sm:h-6 text-gray-900 group-hover:text-yellow-600" />
-            </span>
+            </button>
 
             <div className="top-12 left-0 -z-10 absolute mx-[2.5%] w-[95%]">
                {canOpen && (

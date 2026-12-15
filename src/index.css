@@ -47,10 +47,6 @@
       @apply p-4 rounded-full outline-gray-900 drop-shadow-none;
    }
 
-   button {
-      @apply rounded-lg p-2 px-5 text-gray-900 active:scale-[0.96] transition will-change-transform;
-   }
-
    img {
       @apply mix-blend-darken;
    }
@@ -69,6 +65,32 @@
 
    .big-button {
       @apply mt-2 m-auto text-xs w-48 h-12 sm:w-64 sm:text-lg sm:h-16 border-gray-900 border cursor-pointer hover:bg-accent active:bg-accent;
+   }
+
+   button {
+      @apply rounded-lg p-2 px-5 text-gray-900;
+   }
+
+   button,
+   .press {
+      @apply relative active:scale-[0.96] transition will-change-transform;
+   }
+
+   button::after,
+   .press::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition-property: transform;
+      transition-duration: inherit;
+      transition-timing-function: inherit;
+   }
+
+   button:active::after,
+   .press:active::after {
+      pointer-events: auto;
+      transform: scale(calc(1 / 0.96));
    }
 }
 

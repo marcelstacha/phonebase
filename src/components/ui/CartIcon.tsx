@@ -20,10 +20,11 @@ export default function CartIcon({ addToCart, item, style }: CartIconProps) {
    return (
       <>
          <div ref={scope}>
-            <ShoppingCartIcon
-               onClick={() => clickHandler(item.prod_id)}
-               className={`lg:pt-2 lg:pb-1 stroke-gray-700 will-change-transform hover:stroke-gray-950 hover:scale-110 cursor-pointer transition stroke-2 ${style}`}
-            />
+            <button onClick={() => clickHandler(item.prod_id)} aria-label="In den Warenkorb" className="p-0">
+               <ShoppingCartIcon
+                  className={`lg:pt-2 lg:pb-1 stroke-gray-700 will-change-transform hover:stroke-gray-950 hover:scale-110 transition stroke-2 ${style}`}
+               />
+            </button>
          </div>
       </>
    );
