@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Heading from "../components/layout/Heading";
 import OrderList from "../components/OrderList";
 import usePageTitle from "../hooks/usePageTitle";
@@ -6,7 +7,9 @@ import { useAuthStore } from "../store/useAuthStore";
 import { useOrdersStore } from "../store/useOrdersStore";
 
 export default function User() {
+   const navigate = useNavigate();
    usePageTitle("Profil");
+
    const orders = useOrdersStore((state) => state.orders);
    const fetchOrders = useOrdersStore((state) => state.fetchOrders);
 
@@ -15,6 +18,10 @@ export default function User() {
    const error = useAuthStore((state) => state.error);
    const user = useAuthStore((state) => state.user);
    const userID = useAuthStore((state) => state.user?.id);
+
+   const locationState = useLocation().state;
+
+   const isFromCart = locationState?.from === "cart";
 
    useEffect(() => {
       fetchOrders();
@@ -32,6 +39,14 @@ export default function User() {
       default:
          orderNumberText = orders.length.toString() + " Bestellungen";
          break;
+   }
+
+   async function handleLogin(e: FormEvent<Element>) {
+      await login(e);
+      const loggedInUser = useAuthStore.getState().user;
+      if (loggedInUser && isFromCart) {
+         navigate("/checkout", { replace: true });
+      }
    }
 
    const scrollToTop = () => {
@@ -83,7 +98,7 @@ export default function User() {
                   {error && error.toString().length > 0 && (
                      <div className="flex justify-center mb-8 font-semibold text-red-500">Falsche Login-Daten</div>
                   )}
-                  <form className="flex flex-col gap-4 hover:bg-opacity-50 m-auto" onSubmit={login}>
+                  <form className="flex flex-col gap-4 hover:bg-opacity-50 m-auto" onSubmit={handleLogin}>
                      <input name="email" type="email" placeholder="E-Mail" />
                      <input className="" name="password" type="password" placeholder="Passwort" />
                      <button className="big-button" type="submit">
