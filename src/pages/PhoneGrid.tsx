@@ -1,7 +1,6 @@
 import { BookOpenIcon, ChevronDownIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "motion/react";
 import { ChangeEvent, MouseEvent, useMemo, useState } from "react";
-import { NavLink } from "react-router-dom";
 
 import Phone from "../components/Phone";
 import Heading from "../components/layout/Heading";
@@ -162,9 +161,7 @@ export default function PhoneGrid() {
                               transition={{ type: "tween", duration: 0.17, ease: "easeInOut" }}
                               className="group cursor-pointer"
                            >
-                              <NavLink to={`/phonedetail/${phone.id}`}>
-                                 <Phone {...phone} />
-                              </NavLink>
+                              <Phone {...phone} />
                            </motion.li>
                         ))}
                      </AnimatePresence>

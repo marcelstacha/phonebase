@@ -26,12 +26,12 @@ export default function OrderSingle({ item }: OrderSingleProps) {
             className="order-grouped bg-white hover:bg-gray-100 mb-4 p-2 md:p-4 md:px-6 rounded-lg text-xs md:text-sm leading-[1.1] cursor-pointer"
             onClick={handleOpen}
          >
-            <div className="flex justify-center gap-1 my-1">
+            <button type="button" className="flex justify-center gap-1 my-1 p-0 w-full" aria-expanded={isOpen}>
                <span>
                   <b>#{firstRow.order_id}</b>
                </span>
                <span>({dateString})</span>
-            </div>
+            </button>
 
             {isOpen && (
                <>
