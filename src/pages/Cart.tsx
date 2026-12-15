@@ -12,12 +12,12 @@ import { useCartStore } from "../store/useCartStore";
 import { formatPrice } from "../utils/utils";
 
 export default function Cart() {
+   const navigate = useNavigate();
    usePageTitle("Warenkorb");
+
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
    const user = useAuthStore((state) => state.user);
-
-   const navigate = useNavigate();
 
    function cartSum() {
       return cart.reduce((acc, row) => acc + row.price, 0);
@@ -27,7 +27,14 @@ export default function Cart() {
       if (user) {
          navigate("/checkout");
       } else {
-         navigate("/user");
+         navigate(
+            {
+               pathname: "/user",
+            },
+            {
+               state: { from: "cart" },
+            }
+         );
       }
    }
 
