@@ -10,6 +10,7 @@ import { useProductsStore } from "../store/useProductsStore";
 
 import { XCircleIcon } from "@heroicons/react/24/outline";
 import { useSearchParams } from "react-router-dom";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function PhoneGrid() {
    const defaultSort = "newest";
@@ -28,6 +29,7 @@ export default function PhoneGrid() {
    if (searchQuery.length > 10) {
       displayQuery = searchQuery.slice(0, 10) + "...";
    }
+   usePageTitle(searchQuery ? `Suche: ${searchQuery}` : "Produkte");
 
    const { filteredSorted, sortText, filterText } = useMemo(() => {
       let sortText = "";

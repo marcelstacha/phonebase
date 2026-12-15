@@ -8,15 +8,18 @@ import useCurrentPhone from "../hooks/useCurrentPhone";
 import { clean, formatDate, formatNumber, formatPrice } from "../utils/utils";
 
 import PhoneDetailTable from "../components/PhoneDetailTable";
+import usePageTitle from "../hooks/usePageTitle";
 import { useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
 
 export default function PhoneDetail() {
+   const navigate = useNavigate();
+
    const [imageToggle, setImageToggle] = useState(false);
 
-   const navigate = useNavigate();
    const { id } = useParams();
    const { phone, isLoading } = useCurrentPhone(Number(id));
+   usePageTitle(phone ? `${phone.brand} ${phone.name}` : "Produkt");
 
    const user = useAuthStore((state) => state.user);
    const addToCart = useCartStore((state) => state.addToCart);

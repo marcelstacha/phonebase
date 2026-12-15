@@ -2,8 +2,10 @@ import { CheckBadgeIcon, UserCircleIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "motion/react";
 import { NavLink } from "react-router-dom";
 import Heading from "../components/layout/Heading";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Confirmation() {
+   usePageTitle("Bestellung abgeschlossen");
    return (
       <>
          <AnimatePresence>

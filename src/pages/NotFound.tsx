@@ -1,7 +1,9 @@
 import Heading from "../components/layout/Heading";
 import RedirectButton from "../components/ui/RedirectButton";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function NotFound() {
+   usePageTitle("Seite nicht gefunden");
    return (
       <>
          <Heading>Seite nicht gefunden</Heading>

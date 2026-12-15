@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Heading from "../components/layout/Heading";
 import OrderList from "../components/OrderList";
+import usePageTitle from "../hooks/usePageTitle";
 import { useAuthStore } from "../store/useAuthStore";
 import { useOrdersStore } from "../store/useOrdersStore";
 
 export default function User() {
+   usePageTitle("Profil");
    const orders = useOrdersStore((state) => state.orders);
    const fetchOrders = useOrdersStore((state) => state.fetchOrders);
 
