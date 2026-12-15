@@ -20,7 +20,7 @@ export default function SearchBar() {
    const inputRef = useRef<HTMLInputElement>(null);
 
    const results = phones.filter(
-      (item) => String(item.name).toLowerCase().includes(debouncedQuery) || String(item.brand).toLowerCase().includes(debouncedQuery)
+      (item) => item.name.toLowerCase().includes(debouncedQuery) || item.brand.toLowerCase().includes(debouncedQuery)
    );
 
    function onChangeHandler(e: ChangeEvent<HTMLInputElement>) {
@@ -91,7 +91,11 @@ export default function SearchBar() {
                                     <NavLink to={`/phonedetail/${result.id}`} key={result.id}>
                                        <li className="hover:bg-gray-100 py-1 border-b-2 transition duration-75">
                                           <span className="flex items-center m-auto text-base">
-                                             <img className="hidden lg:block md:mr-3 md:size-16 object-contain" src={`${result.img}-1.jpg`} />
+                                             <img
+                                                alt=""
+                                                className="hidden lg:block md:mr-3 md:size-16 object-contain"
+                                                src={`${result.img}-1.jpg`}
+                                             />
                                              <span className="font-bold text-xs md:text-sm lg:text-base">{result.brand}</span>
                                              <span className="font-medium text-xs md:text-sm lg:text-base">{result.name}</span>
                                           </span>

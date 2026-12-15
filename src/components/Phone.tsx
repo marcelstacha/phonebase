@@ -26,8 +26,8 @@ export default function Phone({ id, img, name, brand, price }: PhoneProps) {
             onMouseLeave={() => setImageToggle(false)}
          >
             <span className="flex flex-row-reverse p-0">{user && <HeartIcon id={id} />}</span>
-            <img src={`${img}-1.jpg`} className="hidden" />
-            <img src={`${img}-2.jpg`} className="hidden" />
+            <img src={`${img}-1.jpg`} className="hidden" alt="" />
+            <img src={`${img}-2.jpg`} className="hidden" alt="" />
             <img
                src={`${img}-${imageToggle ? "2" : "1"}.jpg`}
                alt={`${brand} ${name}`}
