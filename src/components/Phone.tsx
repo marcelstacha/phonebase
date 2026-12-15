@@ -44,8 +44,8 @@ export default function Phone({ id, img, name, brand, price }: PhoneProps) {
                   </span>
                   <div className="mt-1 sm:mt-2 text-sm md:text-base xl:text-lg text-center transition-all price">{formatPrice(price)}</div>
                </span>
-               {/* 1.0417 kehrwert von scale-[0.96] - click-fläche bleibt gleich groß*/}
-               <span className="absolute inset-0 group-active:scale-[1.0417] group-has-[button:active]:scale-100 transition-transform duration-100" />{" "}
+               {/* kehrwert von scale-[0.96] - click-fläche bleibt gleich groß*/}
+               <span className="absolute inset-0 group-active:scale-[calc(1/0.96)] group-has-[button:active]:scale-100 transition-transform duration-100" />
             </NavLink>
             <CartButton handleAdd={handleAdd} id={id} />
          </div>
