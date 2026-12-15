@@ -4,10 +4,12 @@ import QuantityDisplay from "../components/ui/QuantityDisplay";
 
 import Loading from "../components/ui/Loading";
 import RedirectButton from "../components/ui/RedirectButton";
+import usePageTitle from "../hooks/usePageTitle";
 import { useAuthStore } from "../store/useAuthStore";
 import { useFavoritesStore } from "../store/useFavoritesStore";
 
 export default function Favorites() {
+   usePageTitle("Favoriten");
    const user = useAuthStore((state) => state.user);
    const favorites = useFavoritesStore((state) => state.favorites);
    const isLoading = useFavoritesStore((state) => state.isLoading);

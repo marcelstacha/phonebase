@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import CheckoutRow from "../components/CheckoutRow";
 import Heading from "../components/layout/Heading";
 import Loading from "../components/ui/Loading";
+import usePageTitle from "../hooks/usePageTitle";
 import { useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
 import { useOrdersStore } from "../store/useOrdersStore";
@@ -11,13 +12,14 @@ import { SHIPPING_COST } from "../utils/constants";
 import { formatPrice } from "../utils/utils";
 
 export default function Checkout() {
+   const navigate = useNavigate();
+   usePageTitle("Kasse");
+
    const user = useAuthStore((state) => state.user);
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
    const clearCart = useCartStore((state) => state.clearCart);
    const confirmOrder = useOrdersStore((state) => state.confirmOrder);
-
-   const navigate = useNavigate();
 
    const [isSubmitting, setIsSubmitting] = useState(false);
    const [orderError, setOrderError] = useState("");

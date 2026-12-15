@@ -6,11 +6,13 @@ import QuantityDisplay from "../components/ui/QuantityDisplay";
 
 import Loading from "../components/ui/Loading";
 import RedirectButton from "../components/ui/RedirectButton";
+import usePageTitle from "../hooks/usePageTitle";
 import { useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
 import { formatPrice } from "../utils/utils";
 
 export default function Cart() {
+   usePageTitle("Warenkorb");
    const cart = useCartStore((state) => state.cart);
    const isLoading = useCartStore((state) => state.isLoading);
    const user = useAuthStore((state) => state.user);

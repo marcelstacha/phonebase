@@ -5,11 +5,12 @@ import Brands from "../components/home/Brands";
 import ShuffledGrid from "../components/home/ShuffledGrid";
 import Splash from "../components/home/Splash";
 import Heading from "../components/layout/Heading";
+import usePageTitle from "../hooks/usePageTitle";
 import { useProductsStore } from "../store/useProductsStore";
 
 export default function Home() {
+   usePageTitle("");
    const phones = useProductsStore((state) => state.phones);
-
    return (
       <>
          <Heading>Willkommen!</Heading>
