@@ -74,7 +74,7 @@ export default function PhoneDetail() {
             transition={{ duration: 0.45 }}
          >
             <button
-               className="flex justify-self-center mt-8 xl:mt-12 p-0 cursor-pointer"
+               className="flex justify-self-center mx-auto mt-8 xl:mt-12 p-0 cursor-pointer"
                onClick={() => setImageToggle((pre) => !pre)}
                aria-label="Handy umdrehen"
             >

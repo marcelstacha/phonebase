@@ -16,7 +16,7 @@ export default function CartRow({ item }: { item: CartProps }) {
             <td className="group-hover:bg-gray-100 pr-0 pl-0 xl:w-20 xl:h-28 size-10 sm:size-16 md:size-20">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center w-full h-full">
                   <img
-                     className="group-hover:brightness-105 p-[2px] md:p-0 sm:py-2 md:py-2 h-auto object-contain aspect-square transition"
+                     className="group-hover:brightness-105 p-1 md:p-2 h-auto object-contain aspect-square transition"
                      src={`${item.img}-1.jpg`}
                      alt={`${item.brand} ${item.name}`}
                   />
