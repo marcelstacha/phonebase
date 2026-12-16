@@ -73,7 +73,7 @@ export default function ShuffledGrid() {
                        </motion.div>
                     ))}
             </div>{" "}
-            <motion.div className="opacity-95" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25, duration: 2 }}>
+            <motion.div className="opacity-95" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 1.75 }}>
                <div className="absolute inset-0 flex justify-center items-center">
                   {" "}
                   <span className="p-0 font-bold [-webkit-text-stroke:6px_rgba(0,0,0,1)] sm:[-webkit-text-stroke:8px_rgba(0,0,0,1)] md:[-webkit-text-stroke:10px_rgba(0,0,0,1)] lg:[-webkit-text-stroke:13px_rgba(0,0,0,1)] 2xl:[-webkit-text-stroke:14px_rgba(0,0,0,1)] 2xl:text-[4.2rem] xl:[-webkit-text-stroke:12px_rgba(0,0,0,1)] text-2xl sm:text-4xl md:text-5xl lg:text-6xl transition duration-300">
