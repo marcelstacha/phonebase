@@ -10,6 +10,7 @@ import { useOrdersStore } from "./useOrdersStore";
 type AuthState = {
    user: User | null;
    error: AuthError | undefined;
+   isAuthLoading: boolean;
    fetchUser: () => Promise<void>;
    login: (e: FormEvent) => Promise<void>;
    logout: () => Promise<void>;
@@ -19,12 +20,21 @@ export const useAuthStore = create<AuthState>()(function (set) {
    return {
       user: null,
       error: undefined,
+      isAuthLoading: true,
 
       async fetchUser() {
-         const {
-            data: { session },
-         } = await supabase.auth.getSession();
-         set({ user: session?.user || null });
+         set({ isAuthLoading: true });
+
+         const { data, error } = await supabase.auth.getSession();
+
+         if (data.session) {
+            set({ user: data.session.user });
+         }
+         if (error) {
+            console.error(error.message);
+         }
+
+         set({ isAuthLoading: false });
       },
 
       async login(e) {
