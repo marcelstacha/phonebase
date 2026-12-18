@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import CartProps from "../interfaces/CartProps";
-import { clean } from "../utils/utils";
+import { formatPrice } from "../utils/utils";
 import DeleteIcon from "./ui/DeleteIcon";
 
 import { useCartStore } from "../store/useCartStore";
@@ -32,7 +32,7 @@ export default function CartRow({ item }: { item: CartProps }) {
             </td>
             <td className="group-hover:bg-gray-100 p-0 w-[4.5rem] h-[1px] text-[0.7rem] sm:text-base md:text-lg price">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center px-1 sm:px-3 w-full h-full">
-                  {clean(item.price)} €
+                  {formatPrice(item.price)}
                </NavLink>
             </td>
             <td className="group/delete group-hover:bg-gray-100 pr-0 pl-0 h-[1px] size-10 sm:size-16 md:size-20 xl:size-20 aspect-square">

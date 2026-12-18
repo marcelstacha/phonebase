@@ -1,11 +1,11 @@
 import { NavLink } from "react-router-dom";
 import FavoritesProps from "../interfaces/FavoritesProps";
-import { clean } from "../utils/utils";
 import CartIcon from "./ui/CartIcon";
 import DeleteIcon from "./ui/DeleteIcon";
 
 import { useCartStore } from "../store/useCartStore";
 import { useFavoritesStore } from "../store/useFavoritesStore";
+import { formatPrice } from "../utils/utils";
 
 export default function FavoriteRow({ item }: { item: FavoritesProps }) {
    const addToCart = useCartStore((state) => state.addToCart);
@@ -64,7 +64,7 @@ export default function FavoriteRow({ item }: { item: FavoritesProps }) {
             </td>
             <td className="group-hover:bg-gray-100 p-0 w-[4.5rem] h-[1px] text-[0.7rem] sm:text-base md:text-lg price">
                <NavLink to={`/phonedetail/${id}`} className="flex justify-center items-center px-[2px] sm:px-8 w-full h-full">
-                  {clean(item.price)} €
+                  {formatPrice(item.price)}
                </NavLink>
             </td>
 
