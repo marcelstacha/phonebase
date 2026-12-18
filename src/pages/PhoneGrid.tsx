@@ -111,20 +111,20 @@ export default function PhoneGrid() {
             <>
                <div className="flex flex-row justify-between items-center lg:mx-auto mb-1 sm:mb-2 w-full">
                   <div className="flex items-center gap-1 sm:gap-2">
-                     <FilterButton filterBy={filterBy} filterHandler={filterHandler} value="all">
+                     <FilterButton label={"Alle Geräte"} filterBy={filterBy} filterHandler={filterHandler} value="all">
                         <span className="flex flex-row">
                            <span className="p-0 w-fit sm:w-8 h-4 sm:h-6 md:h-fit">Alle</span>
                         </span>
                      </FilterButton>
 
-                     <FilterButton filterBy={filterBy} filterHandler={filterHandler} value="default">
+                     <FilterButton label={"Nur Standard-Geräte"} filterBy={filterBy} filterHandler={filterHandler} value="default">
                         <span className="flex flex-row justify-around items-center md:w-28">
                            <DevicePhoneMobileIcon className="w-4 sm:w-8 h-4 sm:h-6" />
                            <span className="hidden md:block p-0">Standard</span>
                         </span>
                      </FilterButton>
 
-                     <FilterButton filterBy={filterBy} filterHandler={filterHandler} value="foldable">
+                     <FilterButton label={"Nur faltbare Geräte"} filterBy={filterBy} filterHandler={filterHandler} value="foldable">
                         <span className="flex flex-row justify-around items-center md:w-28">
                            <BookOpenIcon className="w-4 sm:w-8 h-4 sm:h-6" />
                            <span className="hidden md:block p-0">Faltbar</span>
@@ -134,7 +134,7 @@ export default function PhoneGrid() {
 
                   <div className="relative">
                      <select
-                        title="sort-select"
+                        aria-label="Sortierung"
                         defaultValue={defaultSort}
                         onChange={(e) => sortHandler(e)}
                         className="bg-white hover:bg-gray-200 py-2 pr-8 sm:pr-12 pl-2 sm:pl-6 border border-gray-900 rounded-lg w-full lg:w-auto h-[50px] sm:h-[60px] 2xl:h-[70px] text-[0.72rem] text-gray-900 sm:text-base appearance-none"
