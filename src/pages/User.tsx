@@ -57,15 +57,18 @@ export default function User() {
    const prevUser = useRef(user);
 
    useEffect(() => {
-      if (prevUser.current === null && user !== null) {
-         setBorderColor("border-accent");
-         setTimeout(() => setBorderColor("border-gray-900"), 2500);
-      } else if (prevUser.current !== null && user === null) {
-         setBorderColor("border-red-600");
-         setTimeout(() => setBorderColor("border-gray-900"), 2500);
-      }
-
+      const prev = prevUser.current;
       prevUser.current = user;
+
+      if (prev === null && user !== null) {
+         setBorderColor("border-accent");
+         const timeout = setTimeout(() => setBorderColor("border-gray-900"), 2500);
+         return () => clearTimeout(timeout);
+      } else if (prev !== null && user === null) {
+         setBorderColor("border-red-600");
+         const timeout = setTimeout(() => setBorderColor("border-gray-900"), 2500);
+         return () => clearTimeout(timeout);
+      }
    }, [user]);
 
    return (
